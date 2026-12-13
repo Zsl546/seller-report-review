@@ -5,7 +5,7 @@
   命名格式：目录入口使用 index.html；FAQ 使用 details/summary 语义控件。
   功能目的：提供无需安装扩展即可访问的支持入口、数据边界说明和故障反馈路径。
   实现逻辑：先给出公开 Issue 支持入口，再回答安装、文件、映射、存储、隐私和删除问题。
-  设计取舍：当前不虚构支持邮箱，先使用可审计的 GitHub Issue 接收支持请求；正式邮箱确定后可无缝替换。
+  设计取舍：不在 GitHub 上收集支持请求；用户使用 Chrome Web Store 商品页显示的支持联系方式。
   数据与安全边界：所有支持渠道明确禁止提交原始报表、凭据、Cookie、订单或买家信息。
 -->
 <html lang="en">
@@ -32,7 +32,7 @@
         <nav class="site-nav" aria-label="Main navigation">
           <a href="../privacy/">Privacy</a>
           <a aria-current="page" href="./">Support</a>
-          <a class="nav-cta" href="../waitlist/">Beta waitlist</a>
+          <a class="nav-cta" href="../beta/">Chrome Web Store beta</a>
         </nav>
       </div>
     </header>
@@ -42,27 +42,24 @@
         <p class="eyebrow">SUPPORT AND FAQ</p>
         <h1>Get help without sharing your report.</h1>
         <p class="lead">
-          Use the public support form for installation, field mapping, export or
-          privacy questions. Do not attach or paste an original report,
-          credentials, cookies, order numbers or buyer data.
+          Use the support contact displayed on the Chrome Web Store item for
+          installation, field mapping, export or privacy questions. Do not
+          attach or paste an original report, credentials, cookies, order
+          numbers or buyer data.
         </p>
         <div class="actions">
-          <a
-            class="button primary"
-            href="https://github.com/Zsl546/seller-report-review/issues/new?template=support.yml"
-          >
-            Open a support request
-          </a>
+          <a class="button primary" href="../beta/">Chrome Web Store beta</a>
           <a class="button secondary" href="../privacy/">Privacy policy</a>
         </div>
       </header>
 
       <aside class="notice warning">
-        <strong>Public support channel</strong>
+        <strong>Chrome Web Store support</strong>
         <p>
-          GitHub issues are public. Use synthetic SKU names and values in every
-          example. If a sample is essential, remove account, order, buyer,
-          pricing and cost data before sharing.
+          Use synthetic SKU names and values in every example. If a sample is
+          essential, remove account, order, buyer, pricing and cost data before
+          contacting support. Never place reports or sensitive data in a public
+          store review.
         </p>
       </aside>
 
@@ -172,19 +169,15 @@
       <section lang="zh-CN">
         <h2>中文支持说明</h2>
         <p>
-          当前支持入口使用公开 GitHub Issue。请勿提交原始报表、Amazon 账号、
+          请使用 Chrome Web Store（Chrome 网上应用店）商品页显示的支持联系方式。
+          GitHub 仅用于源码与版本管理，不接收支持请求。请勿提交原始报表、Amazon 账号、
           Cookie、订单号或买家信息；示例请使用虚构 SKU 和虚构数值。
         </p>
         <p>
           扩展不会读取 Amazon 页面、不会登录 Seller Central，也不会自动改价、
           改库存或修改 Listing。报表只在当前浏览器会话中本地处理。
         </p>
-        <a
-          class="button primary"
-          href="https://github.com/Zsl546/seller-report-review/issues/new?template=support.yml"
-        >
-          提交支持问题
-        </a>
+        <a class="button primary" href="../beta/">查看 Chrome Web Store Beta</a>
       </section>
     </main>
 
@@ -192,12 +185,12 @@
       <div class="shell footer-grid">
         <div>
           <strong>Seller Report Review</strong>
-          <p>Support requests are public. Never post unredacted report data.</p>
+          <p>Use the Chrome Web Store support contact. Never post unredacted report data.</p>
         </div>
         <nav aria-label="Footer navigation">
           <a href="../">Home</a>
           <a href="../privacy/">Privacy</a>
-          <a href="../waitlist/">Beta waitlist</a>
+          <a href="../beta/">Chrome Web Store beta</a>
         </nav>
       </div>
     </footer>

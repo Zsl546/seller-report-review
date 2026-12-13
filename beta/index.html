@@ -1,0 +1,126 @@
+<!doctype html>
+<!--
+  文件：Chrome Web Store 公开 Beta 说明页。
+  语言与运行环境：HTML5，由静态站点托管，不执行脚本。
+  功能目的：说明 Seller Report Review Beta 只通过 Chrome Web Store 公开分发，
+  GitHub 仅用于源码与版本管理，不承担等待名单、支持或样本收集。
+  实现逻辑：页面提供商店入口、上线顺序、支持边界和敏感数据提示。
+  设计取舍：不建立自建账号、邮箱数据库或 GitHub Issue 报名流程，减少隐私面和审核口径。
+  数据与安全边界：页面不提交表单、不读取 Cookie、不收集报表、账号或买家数据。
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Seller Report Review Beta is distributed publicly through the Chrome Web Store after Google review."
+    />
+    <title>Chrome Web Store public beta — Seller Report Review</title>
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="../">
+          <img src="../assets/icon.svg" alt="" width="36" height="36" />
+          <span>Seller Report Review</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../privacy/">Privacy</a>
+          <a href="../support/">Support</a>
+          <a aria-current="page" class="nav-cta" href="./">Chrome Web Store beta</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="beta shell">
+      <header class="page-heading">
+        <p class="eyebrow">PUBLIC BETA</p>
+        <h1>Distribution happens on the Chrome Web Store.</h1>
+        <p class="lead">
+          Seller Report Review Beta will be publicly available through Google
+          Chrome Web Store after the item completes Google review. There is no
+          GitHub waitlist and no separate beta account.
+        </p>
+        <p class="lead-zh">
+          Seller Report Review Beta 在 Google 审核完成后，将通过 Chrome Web Store
+          （Chrome 网上应用店）公开提供。不使用 GitHub 等待名单，也不需要单独注册内测账号。
+        </p>
+        <div class="actions">
+          <a
+            class="button primary"
+            href="https://chromewebstore.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Chrome Web Store
+          </a>
+          <a class="button secondary" href="../support/">Read support FAQ</a>
+        </div>
+      </header>
+
+      <section class="card-grid" aria-labelledby="flow-title">
+        <article class="card">
+          <span class="card-number">01</span>
+          <h2 id="flow-title">Google reviews the item</h2>
+          <p>
+            Product, permissions, privacy disclosures and the submitted package
+            are reviewed by Chrome Web Store before public release.
+          </p>
+        </article>
+        <article class="card">
+          <span class="card-number">02</span>
+          <h2>Install from Chrome Web Store</h2>
+          <p>
+            After approval, users find the item in Chrome Web Store, review the
+            listing and permissions, and install it directly from Google.
+          </p>
+        </article>
+        <article class="card">
+          <span class="card-number">03</span>
+          <h2>Use the support contact in the listing</h2>
+          <p>
+            Installation, field-mapping or export questions use the support
+            contact displayed on the Chrome Web Store item.
+          </p>
+        </article>
+      </section>
+
+      <aside class="notice warning">
+        <strong>GitHub is not the beta or support channel</strong>
+        <p>
+          GitHub is used only for source and version management. Do not submit
+          reports, credentials, cookies, order identifiers, buyer data or other
+          sensitive business information through GitHub or a public store review.
+        </p>
+      </aside>
+
+      <section lang="zh-CN">
+        <h2>公开内测边界</h2>
+        <p>
+          GitHub 只用于源码与版本管理，不接收等待名单、支持请求或报表样本。
+          Chrome Web Store 评分和评价属于公开内容；不要在商店评价或支持请求中提交
+          Amazon 账号、Cookie、订单号、买家企业信息、未脱敏财务数据或原始报表。
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <strong>Seller Report Review</strong>
+          <p>Public beta distribution through Chrome Web Store.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="../">Home</a>
+          <a href="../privacy/">Privacy</a>
+          <a href="../support/">Support</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

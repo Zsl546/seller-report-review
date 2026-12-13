@@ -3,10 +3,10 @@
   文件：Seller Report Review 公开主页。
   语言与运行环境：HTML5，由 GitHub Pages 静态托管，不执行报表解析或远程脚本。
   命名格式：单页入口使用 index.html；目录名使用 kebab-case；CSS 类名使用 kebab-case。
-  功能目的：说明产品用途、数据边界、免费内测状态，并提供隐私政策、支持与等待名单入口。
-  实现逻辑：语义化 HTML + 单一样式表；所有站内导航使用相对路径，等待名单与支持使用 GitHub Issue 表单。
+  功能目的：说明产品用途、数据边界、免费公开 Beta 状态，并提供隐私政策、支持与 Chrome Web Store 入口。
+  实现逻辑：语义化 HTML + 单一样式表；所有站内导航使用相对路径，公开 Beta 通过 Chrome Web Store 分发。
   设计取舍：不引入前端框架、远程字体、分析脚本或 Cookie，减少页面体积、供应链风险与隐私披露范围。
-  数据与安全边界：本页不收集报表或账号数据；等待名单由独立 GitHub 页面处理，并明确提示内容公开。
+  数据与安全边界：本页不收集报表或账号数据；公开 Beta 通过 Chrome Web Store 分发。
 -->
 <html lang="en">
   <head>
@@ -32,7 +32,7 @@
         <nav class="site-nav" aria-label="Main navigation">
           <a href="privacy/">Privacy</a>
           <a href="support/">Support</a>
-          <a class="nav-cta" href="waitlist/">Beta waitlist</a>
+          <a class="nav-cta" href="beta/">Chrome Web Store beta</a>
         </nav>
       </div>
     </header>
@@ -52,7 +52,7 @@
             费用和 Listing 状态。原始报表不会上传给开发者。
           </p>
           <div class="actions">
-            <a class="button primary" href="waitlist/">Join the seller beta</a>
+            <a class="button primary" href="beta/">Chrome Web Store beta</a>
             <a class="button secondary" href="support/">Read support FAQ</a>
           </div>
           <p class="fine-print">
@@ -159,13 +159,12 @@
           <p class="eyebrow">FREE CLOSED BETA</p>
           <h2 id="beta-title">Help validate the workflow with real sellers</h2>
           <p>
-            The first beta is focused on small-catalog Amazon US sellers who
-            already export inventory, pricing or fee reports. The waitlist uses
-            a public GitHub issue so the current version needs no separate form
-            backend or email database.
+            The public beta is distributed only through the Chrome Web Store
+            after Google approves the item. GitHub is used for source and
+            version management, not for beta enrollment or user support.
           </p>
         </div>
-        <a class="button primary" href="waitlist/">Review beta requirements</a>
+        <a class="button primary" href="beta/">How the public beta works</a>
       </section>
     </main>
 
@@ -178,7 +177,7 @@
         <nav aria-label="Footer navigation">
           <a href="privacy/">Privacy</a>
           <a href="support/">Support</a>
-          <a href="waitlist/">Beta waitlist</a>
+          <a href="beta/">Chrome Web Store beta</a>
         </nav>
       </div>
       <div class="shell footer-meta">

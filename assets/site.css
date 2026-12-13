@@ -2,7 +2,7 @@
  * 文件：公开站点统一样式。
  * 语言与运行环境：原生 CSS，由 GitHub Pages 静态加载。
  * 命名格式：类名与 CSS 自定义属性使用 kebab-case；颜色按语义角色命名。
- * 功能目的：为首页、隐私政策、支持和等待名单提供一致、可读、响应式的视觉系统。
+ * 功能目的：为首页、隐私政策、支持和 Chrome Web Store 公开 Beta 提供一致、可读、响应式的视觉系统。
  * 实现逻辑：先定义设计变量和基础排版，再实现页头、英雄区、卡片、政策正文和响应式断点。
  * 设计取舍：使用系统字体和纯 CSS，不加载远程字体、框架、图标库或跟踪资源；
  * 比通用组件库更轻，也让受限网络和隐私审计更容易。
@@ -359,20 +359,20 @@ h3 {
 
 .policy,
 .support,
-.waitlist {
+.beta {
   padding-bottom: 4rem;
 }
 
 .policy section,
 .support section,
-.waitlist section {
+.beta section {
   max-width: 820px;
   margin-block: 2.2rem;
 }
 
 .policy section h2,
 .support section h2,
-.waitlist section h2 {
+.beta section h2 {
   font-size: clamp(1.45rem, 2.6vw, 2rem);
 }
 

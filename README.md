@@ -7,15 +7,15 @@
 - 主页：<https://zsl546.github.io/seller-report-review/>
 - 隐私政策：<https://zsl546.github.io/seller-report-review/privacy/>
 - 支持：<https://zsl546.github.io/seller-report-review/support/>
-- 等待名单说明：<https://zsl546.github.io/seller-report-review/waitlist/>
+- 公开 Beta 说明：<https://zsl546.github.io/seller-report-review/beta/>
 
-## 当前接收端
+## 分发与支持边界
 
-- 支持：GitHub Issue Form `support.yml`；
-- 等待名单：GitHub Issue Form `beta-waitlist.yml`；
-- 两类 Issue 均为公开页面，禁止提交报表、账号、Cookie、订单和买家数据。
+- 公开 Beta：Chrome Web Store（Chrome 网上应用店）；
+- 支持：Chrome Web Store 商品页显示的支持联系方式；
+- GitHub：只用于源码与版本管理，不接收等待名单、支持请求或报表样本。
 
-这是一套不依赖私有后端或前端令牌的临时接收方案。正式公开发布前，如有专用支持邮箱和私有表单服务，应替换公开 Issue 接收端，并同步更新隐私政策与 Chrome Web Store 声明。
+公开站点只提供产品说明、FAQ 和隐私政策，不建立账号、邮箱数据库或 GitHub Issue 报名流程。
 
 ## 本地预览
 
@@ -31,5 +31,5 @@ python -m http.server 8080
 
 - 不加载远程字体、分析脚本、广告或 Cookie；
 - 不在静态文件中保存 GitHub Token 或表单服务密钥；
-- 公开站点只处理站点内容和 GitHub Issue 提交；
+- 公开站点不收集报表、账号、Cookie、订单或买家数据；
 - 扩展的报表处理仍完全在用户浏览器本地完成。
