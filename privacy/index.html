@@ -1,0 +1,313 @@
+<!doctype html>
+<!--
+  文件：公开隐私政策。
+  语言与运行环境：HTML5，由 GitHub Pages 静态托管。
+  命名格式：目录入口使用 index.html；条款使用语义化 section 与 kebab-case 类名。
+  功能目的：向用户和 Chrome Web Store 审核方说明扩展、网站及等待名单的数据处理边界。
+  实现逻辑：按开发者、数据处理、本地存储、网站托管、等待名单、共享、安全、联系和变更分节。
+  设计取舍：同时提供英文正文和中文摘要，确保扩展双语用户都能理解；不嵌入脚本或第三方组件。
+  数据与安全边界：政策本身不收集数据；等待名单通过公开 GitHub Issue 处理，并要求用户不要提交敏感资料。
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Privacy policy for Seller Report Review, including local report processing, extension storage, website hosting and beta waitlist handling."
+    />
+    <title>Privacy Policy — Seller Report Review</title>
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="../">
+          <img src="../assets/icon.svg" alt="" width="36" height="36" />
+          <span>Seller Report Review</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a aria-current="page" href="./">Privacy</a>
+          <a href="../support/">Support</a>
+          <a class="nav-cta" href="../waitlist/">Beta waitlist</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="policy shell">
+      <header class="page-heading">
+        <p class="eyebrow">PUBLIC POLICY</p>
+        <h1>Privacy Policy</h1>
+        <p class="lead">
+          Seller Report Review is an independent browser extension for locally
+          reviewing reports that a user chooses to export from Seller Central.
+        </p>
+        <p class="policy-date">Last updated: 2026-12-13</p>
+      </header>
+
+      <aside class="notice">
+        <strong>Short version</strong>
+        <p>
+          The extension processes selected reports locally. The developer does
+          not receive report files, rows or exported CSVs, and the extension
+          does not connect to Seller Central or read Amazon accounts, cookies
+          or visited pages. A selected report may contain order or personal
+          information chosen by the user, so process only reports you are
+          authorized to use. This website has no analytics, advertising or
+          tracking scripts.
+        </p>
+      </aside>
+
+      <section>
+        <h2>1. Developer and contact</h2>
+        <p>
+          Seller Report Review is maintained by independent developer
+          <strong>ZSL (@Zsl546)</strong>. The public support and privacy contact
+          channel is the project support page:
+          <a href="../support/">Seller Report Review Support</a>.
+        </p>
+        <p>
+          Seller Report Review is not affiliated with, authorized by or endorsed
+          by Amazon. Amazon and Seller Central are trademarks of their
+          respective owner.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Report data handled by the extension</h2>
+        <p>
+          A user may select a CSV or XLSX report exported from Seller Central.
+          Depending on the report exported by the user, the file may contain
+          business, financial, order-related or personal information such as
+          SKU, ASIN, price, fees, landed cost, inventory, listing status, order
+          identifiers, shipping fields or buyer details.
+        </p>
+        <p>The extension processes that content locally to:</p>
+        <ul>
+          <li>display detected columns and suggested field mappings;</li>
+          <li>let the user correct field mappings;</li>
+          <li>evaluate user-defined review rules;</li>
+          <li>show review reasons and missing fields; and</li>
+          <li>generate a CSV checklist when the user chooses to export it.</li>
+        </ul>
+        <p>
+          Report content is processed in the extension page memory. The
+          developer does not receive, collect or have human access to the
+          imported report, its rows or the exported review CSV. The extension
+          does not connect to Seller Central or read Amazon accounts, cookies
+          or visited pages.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Consent before processing</h2>
+        <p>
+          The extension keeps file selection disabled until the user confirms a
+          prominent in-product disclosure. The user must check a confirmation
+          box and select <strong>I understand and agree</strong>. The
+          confirmation states that the user is authorized to process the
+          selected report, that the report may contain business, financial,
+          order-related or personal information, and that processing occurs
+          locally as described in this policy.
+        </p>
+        <p>
+          The extension stores only the disclosure version that was accepted.
+          If the disclosure changes materially, the version is updated and the
+          user must confirm again. Clearing local data deletes the consent
+          record and disables file selection until the current disclosure is
+          confirmed.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Data stored by the extension</h2>
+        <p>The extension uses Chrome extension local storage only for:</p>
+        <ul>
+          <li>the accepted data-processing disclosure version;</li>
+          <li>the selected interface language;</li>
+          <li>review thresholds and allowed listing statuses; and</li>
+          <li>the last-run time and non-sensitive result counters.</li>
+        </ul>
+        <p>
+          The extension does not store original report rows, report file names,
+          review reasons, exported CSV content, Amazon credentials, cookies,
+          order identifiers or buyer data. Users can remove stored language,
+          rules, counters and the consent record with the “Clear local summary
+          and rules” action. Removing the extension also removes extension
+          storage according to Chrome behavior.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Network activity and third parties</h2>
+        <p>
+          The current extension does not contain advertising, analytics,
+          tracking pixels, remote code or third-party scripts. It does not send
+          report data to a network service and does not request Amazon host
+          permissions.
+        </p>
+        <p>
+          If a future version introduces network collection or remote
+          processing, this policy and the Chrome Web Store data disclosures
+          will be updated before release, with consent requested where
+          required.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Public website hosting</h2>
+        <p>
+          This informational website is hosted by GitHub Pages. GitHub may
+          process standard web-request information such as IP address, browser
+          request metadata and timestamps under
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+            GitHub’s privacy statement
+          </a>. This website does not add cookies, analytics or advertising
+          scripts.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Beta waitlist and support issues</h2>
+        <p>
+          The current beta waitlist and support workflow use public GitHub
+          issues. A person who submits an issue is using GitHub under GitHub’s
+          own terms and privacy policy. The issue, GitHub username and submitted
+          answers are publicly visible and may be indexed by search engines.
+        </p>
+        <p>
+          Do not submit Seller Central reports, account credentials, cookies,
+          order identifiers, buyer information or other sensitive business
+          data through an issue. Use a synthetic or fully de-identified
+          description. The site asks users to acknowledge the public nature of
+          GitHub issues before submitting.
+        </p>
+        <p>
+          Waitlist information is used only to assess beta fit, contact the
+          participant through the public issue and improve the disclosed
+          report-review workflow. It is not sold or used for advertising.
+        </p>
+      </section>
+
+      <section>
+        <h2>8. Sharing, sale and advertising</h2>
+        <p>
+          The developer does not sell, rent, transfer or use report data for
+          advertising, profiling, credit decisions or unrelated purposes. The
+          extension does not use user data for personalized advertising or
+          unrelated analytics.
+        </p>
+      </section>
+
+      <section>
+        <h2>9. Security</h2>
+        <p>
+          The extension requests only <code>storage</code> and
+          <code>sidePanel</code> permissions. It does not request Amazon host
+          permissions. Report parsing occurs in the browser session, and the
+          extension does not insert untrusted HTML into the interface.
+          Temporary Blob URLs used for CSV download are released after use.
+        </p>
+        <p>
+          No system can eliminate every risk. Users should import only reports
+          they are authorized to use, keep their browser and operating system
+          current and avoid sharing unredacted business data in public support
+          channels.
+        </p>
+      </section>
+
+      <section>
+        <h2>10. Limited Use disclosure</h2>
+        <p>
+          The use of information received from Google APIs will adhere to the
+          Chrome Web Store User Data Policy, including the Limited Use
+          requirements.
+        </p>
+        <p>
+          Seller Report Review’s use of user data is limited to its disclosed
+          single purpose: locally reviewing a report selected by the user and
+          producing user-visible review results. The extension does not use or
+          transfer user data for personalized advertising, sale, unrelated
+          analytics, credit-worthiness or lending, or human review by the
+          developer.
+        </p>
+      </section>
+
+      <section>
+        <h2>11. Children</h2>
+        <p>
+          The extension and website are intended for business users reviewing
+          marketplace reports and are not directed to children.
+        </p>
+      </section>
+
+      <section>
+        <h2>12. Changes</h2>
+        <p>
+          Material changes will be published on this page before the new use
+          takes effect. The “Last updated” date will be revised when the policy
+          changes.
+        </p>
+      </section>
+
+      <section lang="zh-CN">
+        <h2>中文摘要</h2>
+        <p>
+          Seller Report Review 是独立开发者 ZSL（GitHub：@Zsl546）维护的非官方工具。
+          用户主动选择的 Seller Central CSV/XLSX 报表只在浏览器扩展页面内解析和检查；
+          开发者不接收报表内容或导出 CSV，扩展也不会连接 Seller Central，
+          不会读取 Amazon 账号、Cookie 或用户访问的网页。报表中可能包含用户
+          主动提供的业务、订单或个人信息，用户应只处理自己有权使用的报表。
+        </p>
+        <p>
+          扩展本地仅保存用户已确认的数据处理披露版本、界面语言、复核规则、
+          最近运行时间和结果计数。扩展不保存
+          报表文件名、报表行、复核原因或导出内容，也不包含广告、分析 SDK、远程代码
+          或第三方跟踪脚本。
+        </p>
+        <p>
+          在处理文件前，扩展会在产品界面内突出披露本地处理边界、报表可能包含的
+          敏感信息以及用户的数据处理权限；用户勾选确认并点击“我理解并同意”后，
+          文件选择器才会启用。清空本地数据会删除同意版本并重新禁用文件选择器。
+        </p>
+        <p>
+          本网站由 GitHub Pages 托管，可能由 GitHub 按自身隐私政策处理标准访问日志。
+          当前内测等待名单和支持使用公开 GitHub Issue，提交者应理解用户名和内容公开，
+          且不得提交报表、账号、Cookie、订单或买家资料。完整法律口径以本页英文正文为准。
+        </p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>
+          For privacy or support questions, use the
+          <a href="../support/">public support page</a>. Do not include
+          unredacted report data in a support message.
+        </p>
+        <p>
+          The current support receiver is the
+          <a href="https://github.com/Zsl546/seller-report-review/issues/new/choose">
+            public GitHub issue form
+          </a>. GitHub issues are public and may be indexed by search engines.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <strong>Seller Report Review</strong>
+          <p>Local report review. Not affiliated with Amazon.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="../">Home</a>
+          <a href="../support/">Support</a>
+          <a href="../waitlist/">Beta waitlist</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

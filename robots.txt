@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zsl546.github.io/seller-report-review/sitemap.xml

@@ -1,0 +1,139 @@
+<!doctype html>
+<!--
+  文件：免费封闭内测等待名单说明页。
+  语言与运行环境：HTML5，由 GitHub Pages 静态托管。
+  命名格式：目录入口使用 index.html；申请字段由 GitHub Issue Form 定义。
+  功能目的：说明目标卖家、内测边界、申请人需提供的最小信息和公开数据风险。
+  实现逻辑：GitHub Pages 页面只负责说明与跳转，表单提交和接收由公开 GitHub Issue 完成。
+  设计取舍：在尚未配置私有表单服务前，不虚构邮箱接收端，也不在站点脚本中保存访问令牌。
+  数据与安全边界：不要求提交报表、账号、订单或买家数据，并强制申请人确认公开内容风险。
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Join the Seller Report Review closed beta waitlist for Amazon US and Canada sellers."
+    />
+    <title>Beta waitlist — Seller Report Review</title>
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="../">
+          <img src="../assets/icon.svg" alt="" width="36" height="36" />
+          <span>Seller Report Review</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../privacy/">Privacy</a>
+          <a href="../support/">Support</a>
+          <a aria-current="page" class="nav-cta" href="./">Beta waitlist</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="waitlist shell">
+      <header class="page-heading">
+        <p class="eyebrow">CLOSED BETA</p>
+        <h1>Help test a local report-review workflow.</h1>
+        <p class="lead">
+          We are looking for small-catalog Amazon US or Canada sellers who
+          already export inventory, pricing or fee reports from Seller Central.
+          The beta is free and focuses on whether the review list changes a real
+          operational decision.
+        </p>
+        <p class="lead-zh">
+          招募 Amazon 美国站或加拿大站的小目录卖家，优先邀请已经导出库存、
+          定价或费用报表并愿意完成一次真实复核流程的卖家。
+        </p>
+        <div class="actions">
+          <a
+            class="button primary"
+            href="https://github.com/Zsl546/seller-report-review/issues/new?template=beta-waitlist.yml"
+          >
+            Apply through GitHub
+          </a>
+          <a class="button secondary" href="../support/">Read FAQ first</a>
+        </div>
+      </header>
+
+      <section class="card-grid eligibility" aria-labelledby="fit-title">
+        <article class="card">
+          <span class="card-number">FIT</span>
+          <h2 id="fit-title">Who fits the first beta</h2>
+          <ul class="check-list">
+            <li>Amazon US or Canada seller</li>
+            <li>Roughly 5–500 active SKUs</li>
+            <li>Already exports Seller Central reports</li>
+            <li>Can review synthetic or fully redacted feedback</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-number">NOT FIT</span>
+          <h2>Who should wait</h2>
+          <ul class="cross-list">
+            <li>Needs automatic repricing or listing changes</li>
+            <li>Wants Amazon page scraping</li>
+            <li>Cannot export or share a de-identified example</li>
+            <li>Needs cloud sync, teams or SP-API in the first beta</li>
+          </ul>
+        </article>
+      </section>
+
+      <aside class="notice warning">
+        <strong>Current receiver is a public GitHub issue</strong>
+        <p>
+          The issue, your GitHub username and your answers are public. Do not
+          submit reports, credentials, cookies, order IDs, buyer data, revenue
+          figures or other sensitive information. A private email-based form
+          will replace this temporary receiver before public launch.
+        </p>
+      </aside>
+
+      <section>
+        <h2>What the application asks</h2>
+        <ol class="step-list">
+          <li>Marketplace and approximate active-SKU range.</li>
+          <li>The Seller Central report types you already export.</li>
+          <li>The review decision you are trying to improve.</li>
+          <li>Acknowledgement that GitHub issues are public.</li>
+          <li>Confirmation that no report or personal data is included.</li>
+        </ol>
+      </section>
+
+      <section lang="zh-CN">
+        <h2>中文申请说明</h2>
+        <p>
+          当前等待名单使用公开 GitHub Issue 作为临时接收端，不要求填写邮箱，
+          也不会要求上传报表。公开 Issue 可能被搜索引擎索引，因此只填写站点、
+          SKU 数量区间、报表类型和业务流程问题。
+        </p>
+        <a
+          class="button primary"
+          href="https://github.com/Zsl546/seller-report-review/issues/new?template=beta-waitlist.yml"
+        >
+          申请加入内测
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <strong>Seller Report Review</strong>
+          <p>Closed beta. Never submit report or buyer data through GitHub.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="../">Home</a>
+          <a href="../privacy/">Privacy</a>
+          <a href="../support/">Support</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

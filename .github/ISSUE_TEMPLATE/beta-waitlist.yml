@@ -1,0 +1,82 @@
+# Seller Report Review 免费内测申请表单。
+# 只收集筛选目标卖家所需的最小业务信息，不接收报表、账号或买家资料。
+name: Beta waitlist
+description: Apply for the Seller Report Review free closed beta.
+title: "[Beta] "
+labels:
+  - beta-waitlist
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This application is a public GitHub issue.**
+
+        Do not include Seller Central reports, store names, Seller IDs, credentials,
+        cookies, order identifiers, buyer data, revenue figures, costs, supplier data,
+        or other sensitive business information.
+
+  - type: dropdown
+    id: marketplace
+    attributes:
+      label: Marketplace
+      options:
+        - Amazon US
+        - Amazon Canada
+        - Other or not currently selling
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sku_range
+    attributes:
+      label: Approximate active SKU range
+      description: Use a range only. Do not list product or seller identifiers.
+      options:
+        - Fewer than 5
+        - 5 to 50
+        - 51 to 500
+        - More than 500
+        - Prefer not to say
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: reports
+    attributes:
+      label: Seller Central report types you already export
+      options:
+        - label: Inventory report
+        - label: Pricing or listing report
+        - label: Fee preview or fee report
+        - label: Order or settlement report
+        - label: I do not currently export reports
+
+  - type: textarea
+    id: decision
+    attributes:
+      label: What review decision are you trying to improve?
+      description: Describe the workflow in general terms without real SKU, order, buyer, or financial data.
+      placeholder: "I want to find SKUs that fall below a price or stock threshold before reviewing them manually."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: trial
+    attributes:
+      label: Can you complete a short free trial?
+      options:
+        - Yes, I can test within 7 days
+        - Yes, but I need more than 7 days
+        - Not currently
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: public_data_confirmation
+    attributes:
+      label: Public-data confirmation
+      options:
+        - label: I understand that this application and my GitHub username are public.
+          required: true
+        - label: I confirm that I did not include a report, account credential, cookie, order, buyer, financial, or other sensitive business data.
+          required: true

@@ -1,0 +1,190 @@
+<!doctype html>
+<!--
+  文件：Seller Report Review 公开主页。
+  语言与运行环境：HTML5，由 GitHub Pages 静态托管，不执行报表解析或远程脚本。
+  命名格式：单页入口使用 index.html；目录名使用 kebab-case；CSS 类名使用 kebab-case。
+  功能目的：说明产品用途、数据边界、免费内测状态，并提供隐私政策、支持与等待名单入口。
+  实现逻辑：语义化 HTML + 单一样式表；所有站内导航使用相对路径，等待名单与支持使用 GitHub Issue 表单。
+  设计取舍：不引入前端框架、远程字体、分析脚本或 Cookie，减少页面体积、供应链风险与隐私披露范围。
+  数据与安全边界：本页不收集报表或账号数据；等待名单由独立 GitHub 页面处理，并明确提示内容公开。
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Seller Report Review is an unofficial local checker for Seller Central CSV and XLSX exports. Reports stay in your browser."
+    />
+    <title>Seller Report Review — Local Seller Central report review</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="./" aria-label="Seller Report Review home">
+          <img src="assets/icon.svg" alt="" width="36" height="36" />
+          <span>Seller Report Review</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="privacy/">Privacy</a>
+          <a href="support/">Support</a>
+          <a class="nav-cta" href="waitlist/">Beta waitlist</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero shell">
+        <div class="hero-copy">
+          <p class="eyebrow">UNOFFICIAL LOCAL TOOL</p>
+          <h1>Turn Seller Central exports into a clear review list.</h1>
+          <p class="lead">
+            Import a CSV or XLSX report you choose. Check price, inventory,
+            margin, fees and listing status locally in your browser. Neither
+            the report nor its rows are uploaded to the developer.
+          </p>
+          <p class="lead lead-zh">
+            选择你主动导出的 CSV 或 XLSX，在浏览器本地检查价格、库存、毛利、
+            费用和 Listing 状态。原始报表不会上传给开发者。
+          </p>
+          <div class="actions">
+            <a class="button primary" href="waitlist/">Join the seller beta</a>
+            <a class="button secondary" href="support/">Read support FAQ</a>
+          </div>
+          <p class="fine-print">
+            Closed beta planned for Amazon US and Canada. Not affiliated with or
+            endorsed by Amazon.
+          </p>
+        </div>
+        <figure class="hero-visual">
+          <img
+            src="assets/03-review-result-en-1280x800.png"
+            alt="English review result showing one SKU below the configured minimum price."
+            width="1280"
+            height="800"
+          />
+          <figcaption>
+            Real extension UI using a synthetic fixture. No seller or buyer data.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section shell" aria-labelledby="features-title">
+        <div class="section-heading">
+          <p class="eyebrow">ONE LOCAL WORKFLOW</p>
+          <h2 id="features-title">Built for a report you already export</h2>
+          <p>
+            No Amazon page scraping, no account login and no automatic changes
+            to your listings.
+          </p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <span class="card-number">01</span>
+            <h3>Import CSV or XLSX</h3>
+            <p>
+              Load the report from Seller Central and review suggested field
+              mappings before any rule runs.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-number">02</span>
+            <h3>Review with your rules</h3>
+            <p>
+              Set minimum price, target margin, stock threshold and allowed
+              listing statuses. Empty rules are not guessed.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-number">03</span>
+            <h3>See explainable reasons</h3>
+            <p>
+              Every result points to a concrete value, threshold or missing
+              field. The tool does not produce an unexplained risk score.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-number">04</span>
+            <h3>Export a follow-up CSV</h3>
+            <p>
+              Download a review checklist with formula-injection protection.
+              It is a human review aid, not an automatic repricing instruction.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell split-section" aria-labelledby="privacy-title">
+        <div>
+          <p class="eyebrow">PRIVACY BY DESIGN</p>
+          <h2 id="privacy-title">Your report stays on your device</h2>
+          <p>
+            Report parsing and rule evaluation run inside the extension page.
+            The developer does not receive report rows or exported CSVs, and
+            the extension does not connect to Seller Central or read Amazon
+            accounts, cookies or visited pages. A selected report may contain
+            order or personal data chosen by the user, so process only files
+            you are authorized to use.
+          </p>
+          <p class="lead-zh">
+            报表解析与规则检查在扩展页面内完成。开发者不会接收报表行或导出 CSV，
+            扩展也不会连接 Seller Central，或读取 Amazon 账号、Cookie 和访问页面。
+            报表中可能包含用户主动提供的订单或个人信息，请只处理自己有权使用的文件。
+          </p>
+          <a class="text-link" href="privacy/">Read the full privacy policy →</a>
+        </div>
+        <aside class="boundary-card" aria-label="Data boundary summary">
+          <h3>What is stored locally</h3>
+          <ul class="check-list">
+            <li>The accepted data-processing disclosure version</li>
+            <li>Language preference</li>
+            <li>Review thresholds and allowed statuses</li>
+            <li>Last-run time and result counts</li>
+          </ul>
+          <h3>What is not stored</h3>
+          <ul class="cross-list">
+            <li>Original report rows</li>
+            <li>Reasons or exported CSV content</li>
+            <li>Report file names or Amazon account data</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="section shell beta-panel" aria-labelledby="beta-title">
+        <div>
+          <p class="eyebrow">FREE CLOSED BETA</p>
+          <h2 id="beta-title">Help validate the workflow with real sellers</h2>
+          <p>
+            The first beta is focused on small-catalog Amazon US sellers who
+            already export inventory, pricing or fee reports. The waitlist uses
+            a public GitHub issue so the current version needs no separate form
+            backend or email database.
+          </p>
+        </div>
+        <a class="button primary" href="waitlist/">Review beta requirements</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <strong>Seller Report Review</strong>
+          <p>Independent local software. Not affiliated with or endorsed by Amazon.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="privacy/">Privacy</a>
+          <a href="support/">Support</a>
+          <a href="waitlist/">Beta waitlist</a>
+        </nav>
+      </div>
+      <div class="shell footer-meta">
+        <span>Last updated: 2026-12-13</span>
+        <span>No analytics, advertising or tracking scripts on this site.</span>
+      </div>
+    </footer>
+  </body>
+</html>
