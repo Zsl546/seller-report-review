@@ -12,7 +12,7 @@
 ## 分发与支持边界
 
 - 公开 Beta：Chrome Web Store（Chrome 网上应用店）；
-- 支持：Chrome Web Store 商品页显示的支持联系方式；
+- 支持与反馈：`ZhuShiLongWork@outlook.com`；
 - GitHub：只用于源码与版本管理，不接收等待名单、支持请求或报表样本。
 
 公开站点只提供产品说明、FAQ 和隐私政策，不建立账号、邮箱数据库或 GitHub Issue 报名流程。

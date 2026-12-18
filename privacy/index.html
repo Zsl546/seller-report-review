@@ -105,20 +105,20 @@
       <section>
         <h2>3. Consent before processing</h2>
         <p>
-          The extension keeps file selection disabled until the user confirms a
-          prominent in-product disclosure. The user must check a confirmation
-          box and select <strong>I understand and agree</strong>. The
-          confirmation states that the user is authorized to process the
-          selected report, that the report may contain business, financial,
-          order-related or personal information, and that processing occurs
-          locally as described in this policy.
+          Before file selection is enabled, the user must choose either
+          <strong>I understand and agree</strong> or <strong>I do not agree to
+          data collection; use this session only</strong>. Selecting the
+          session-only option still allows local in-memory use, but the
+          extension does not send data to the developer or write the consent
+          version, language, rules or counters to extension storage.
         </p>
         <p>
-          The extension stores only the disclosure version that was accepted.
+          If the user consents, the extension stores only the disclosure
+          version that was accepted.
           If the disclosure changes materially, the version is updated and the
           user must confirm again. Clearing local data deletes the consent
-          record and disables file selection until the current disclosure is
-          confirmed.
+          record and disables file selection until the user chooses a current
+          option again.
         </p>
       </section>
 
@@ -138,6 +138,11 @@
           rules, counters and the consent record with the “Clear local summary
           and rules” action. Removing the extension also removes extension
           storage according to Chrome behavior.
+        </p>
+        <p>
+          In session-only mode, the extension writes none of these values to
+          extension storage and sends no data to the developer. The selected
+          file is processed only in page memory for the current session.
         </p>
       </section>
 
@@ -186,9 +191,10 @@
           or support request. Use a synthetic or fully de-identified description.
         </p>
         <p>
-          Support requests are handled through the support contact displayed on
-          the Chrome Web Store item. The support site provides guidance but does
-          not collect report files or credentials.
+          Developer feedback and support requests are handled by email at
+          <a href="mailto:ZhuShiLongWork@outlook.com">ZhuShiLongWork@outlook.com</a>.
+          The support site provides guidance but does not collect report files
+          or credentials.
         </p>
       </section>
 
@@ -263,15 +269,15 @@
           主动提供的业务、订单或个人信息，用户应只处理自己有权使用的报表。
         </p>
         <p>
-          扩展本地仅保存用户已确认的数据处理披露版本、界面语言、复核规则、
+          用户选择同意后，扩展本地仅保存已确认的数据处理披露版本、界面语言、复核规则、
           最近运行时间和结果计数。扩展不保存
           报表文件名、报表行、复核原因或导出内容，也不包含广告、分析 SDK、远程代码
           或第三方跟踪脚本。
         </p>
         <p>
-          在处理文件前，扩展会在产品界面内突出披露本地处理边界、报表可能包含的
-          敏感信息以及用户的数据处理权限；用户勾选确认并点击“我理解并同意”后，
-          文件选择器才会启用。清空本地数据会删除同意版本并重新禁用文件选择器。
+          在处理文件前，扩展会要求用户选择“我理解并同意”或“我不同意收集数据，仅本次会话使用”。
+          选择不同意后仍可在当前会话本地使用，但不会向开发者发送数据，也不会写入同意版本、语言、规则或摘要。
+          清空本地数据会删除同意版本并重新禁用文件选择器。
         </p>
         <p>
           本网站由 GitHub Pages 托管，可能由 GitHub 按自身隐私政策处理标准访问日志。
@@ -290,7 +296,8 @@
           unredacted report data in a support message.
         </p>
         <p>
-          Use the support contact displayed on the Chrome Web Store item.
+          For developer feedback, email
+          <a href="mailto:ZhuShiLongWork@outlook.com">ZhuShiLongWork@outlook.com</a>.
           Public store reviews are not a private support channel and must not
           contain reports, credentials or sensitive business data.
         </p>
