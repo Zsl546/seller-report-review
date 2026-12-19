@@ -45,7 +45,7 @@
           Seller Report Review is an independent browser extension for locally
           reviewing reports that a user chooses to export from Seller Central.
         </p>
-        <p class="policy-date">Last updated: 2026-12-13</p>
+        <p class="policy-date">Last updated: 2026-12-19</p>
       </header>
 
       <aside class="notice">
@@ -79,7 +79,10 @@
       <section>
         <h2>2. Report data handled by the extension</h2>
         <p>
-          A user may select a CSV or XLSX report exported from Seller Central.
+          A user may select CSV or XLSX reports exported from Seller Central.
+          In the optional 2027 Fee Change Audit Pack mode, the user may select a
+          2026 baseline Fee Preview, a 2027 current Fee Preview, an optional
+          Settlement V2 report and an optional COGS report.
           Depending on the report exported by the user, the file may contain
           business, financial, order-related or personal information such as
           SKU, ASIN, price, fees, landed cost, inventory, listing status, order
@@ -91,12 +94,13 @@
           <li>let the user correct field mappings;</li>
           <li>evaluate user-defined review rules;</li>
           <li>show review reasons and missing fields; and</li>
-          <li>generate a CSV checklist when the user chooses to export it.</li>
+          <li>generate a CSV checklist when the user chooses to export it; and</li>
+          <li>run deterministic local fee-audit rules and generate a local ZIP audit pack, including a generated action checklist, when the user chooses to export it.</li>
         </ul>
         <p>
           Report content is processed in the extension page memory. The
           developer does not receive, collect or have human access to the
-          imported report, its rows or the exported review CSV. The extension
+          imported reports, their rows or the exported review CSV or audit-pack ZIP. The extension
           does not connect to Seller Central or read Amazon accounts, cookies
           or visited pages.
         </p>
@@ -128,13 +132,16 @@
         <ul>
           <li>the accepted data-processing disclosure version;</li>
           <li>the selected interface language;</li>
-          <li>review thresholds and allowed listing statuses; and</li>
+          <li>review thresholds and allowed listing statuses;</li>
+          <li>2027 audit thresholds and minimum-evidence preference; and</li>
           <li>the last-run time and non-sensitive result counters.</li>
         </ul>
         <p>
           The extension does not store original report rows, report file names,
-          review reasons, exported CSV content, Amazon credentials, cookies,
-          order identifiers or buyer data. Users can remove stored language,
+          review reasons, audit findings, evidence rows, exported CSV or ZIP
+          content, Amazon credentials, cookies, order identifiers or buyer data.
+          Order identifiers are excluded from audit exports unless explicitly
+          enabled by the user. Users can remove stored language,
           rules, counters and the consent record with the “Clear local summary
           and rules” action. Removing the extension also removes extension
           storage according to Chrome behavior.
@@ -234,8 +241,9 @@
         </p>
         <p>
           Seller Report Review’s use of user data is limited to its disclosed
-          single purpose: locally reviewing a report selected by the user and
-          producing user-visible review results. The extension does not use or
+          single purpose: locally reviewing reports selected by the user and
+          producing user-visible review results, including the optional 2027
+          Fee Change Audit Pack. The extension does not use or
           transfer user data for personalized advertising, sale, unrelated
           analytics, credit-worthiness or lending, or human review by the
           developer.
@@ -270,8 +278,8 @@
         </p>
         <p>
           用户选择同意后，扩展本地仅保存已确认的数据处理披露版本、界面语言、复核规则、
-          最近运行时间和结果计数。扩展不保存
-          报表文件名、报表行、复核原因或导出内容，也不包含广告、分析 SDK、远程代码
+          2027 审计阈值、最近运行时间和结果计数。扩展不保存
+          报表文件名、报表行、复核原因、审计证据或导出内容，也不包含广告、分析 SDK、远程代码
           或第三方跟踪脚本。
         </p>
         <p>
