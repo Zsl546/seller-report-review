@@ -1,0 +1,251 @@
+/*
+ * 文件：2027 费用审计专题页面专用样式。
+ * 语言与运行环境：原生 CSS，由 GitHub Pages 静态加载，只在 fee-audit 页面引用。
+ * 命名格式：类名使用 kebab-case，颜色沿用 site.css 的语义变量。
+ * 功能目的：为 2027 Fee Change Audit Pack 落地页提供英雄区、视频、规则卡、流程和证据清单布局。
+ * 实现逻辑：复用 site.css 的排版、按钮和页脚，仅补充专题页专属网格与响应式断点。
+ * 设计取舍：不引入框架或远程资源，页面由静态 HTML 直接输出，便于搜索引擎与审核读取。
+ * 数据与安全边界：仅定义视觉样式，不包含脚本、第三方请求或用户数据。
+ */
+.audit-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.98fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  padding-block: clamp(3.6rem, 8vw, 6.8rem);
+}
+
+.audit-hero h1 {
+  max-width: 15ch;
+  margin: 0.45rem 0 1rem;
+  font-size: clamp(2.55rem, 5.6vw, 4.9rem);
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+}
+
+.audit-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+  padding: 0.34rem 0.65rem;
+  border: 1px solid rgb(7 94 84 / 18%);
+  border-radius: 999px;
+  color: var(--teal);
+  background: var(--teal-soft);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.audit-hero-shot {
+  margin: 0;
+  padding: 0.55rem;
+  border: 1px solid rgb(18 35 31 / 12%);
+  border-radius: calc(var(--radius) + 5px);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.audit-hero-shot img {
+  border-radius: var(--radius);
+}
+
+.audit-hero-shot figcaption {
+  padding: 0.65rem 0.45rem 0.1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.audit-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.audit-proof li::before {
+  margin-right: 0.35rem;
+  color: var(--teal);
+  content: "✓";
+  font-weight: 900;
+}
+
+.video-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(1.8rem, 5vw, 4rem);
+  align-items: center;
+  padding-block: clamp(1rem, 3vw, 2rem) clamp(3rem, 7vw, 6rem);
+}
+
+.video-frame {
+  margin: 0;
+  padding: 0.55rem;
+  border: 1px solid rgb(18 35 31 / 12%);
+  border-radius: var(--radius);
+  background: #102a25;
+  box-shadow: var(--shadow);
+}
+
+.video-frame video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radius) - 7px);
+  background: #102a25;
+}
+
+.rule-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.rule-card {
+  min-height: 178px;
+}
+
+.rule-id {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  color: var(--teal);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.workflow-card {
+  position: relative;
+  padding-top: 2rem;
+}
+
+.workflow-card .step-index {
+  position: absolute;
+  top: 1.15rem;
+  left: 1.5rem;
+  color: var(--teal);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pack-file {
+  padding: 1.25rem;
+  border: 1px solid rgb(18 35 31 / 10%);
+  border-radius: 16px;
+  background: rgb(255 253 248 / 86%);
+}
+
+.pack-file code {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  font-weight: 800;
+}
+
+.pack-file p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.showcase-card {
+  margin: 0;
+  padding: 0.65rem;
+  border: 1px solid rgb(18 35 31 / 10%);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.showcase-card img {
+  border-radius: 14px;
+}
+
+.showcase-card figcaption {
+  padding: 0.7rem 0.4rem 0.15rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.audit-boundary {
+  padding: 1.45rem 1.55rem;
+  border: 1px solid rgb(7 94 84 / 16%);
+  border-radius: var(--radius);
+  background: var(--teal-soft);
+}
+
+.audit-boundary h3:not(:first-child) {
+  margin-top: 1.35rem;
+}
+
+.faq-list {
+  max-width: 900px;
+}
+
+.audit-disclaimer {
+  margin-top: 1.2rem;
+  padding: 1rem 1.15rem;
+  border-left: 4px solid var(--amber);
+  border-radius: 0 12px 12px 0;
+  background: var(--amber-soft);
+  color: #5f430f;
+  font-size: 0.93rem;
+}
+
+.audit-cta {
+  margin-top: 0;
+  margin-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+@media (max-width: 900px) {
+  .audit-hero,
+  .video-section {
+    grid-template-columns: 1fr;
+  }
+
+  .rule-grid,
+  .workflow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .audit-hero-shot {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .rule-grid,
+  .workflow-grid,
+  .pack-grid,
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .audit-hero h1 {
+    font-size: clamp(2.35rem, 12vw, 3.7rem);
+  }
+}

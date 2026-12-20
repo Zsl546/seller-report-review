@@ -8,6 +8,15 @@
 - 隐私政策：<https://zsl546.github.io/seller-report-review/privacy/>
 - 支持：<https://zsl546.github.io/seller-report-review/support/>
 - 公开 Beta 说明：<https://zsl546.github.io/seller-report-review/beta/>
+- 2027 费用审计专题页：<https://zsl546.github.io/seller-report-review/2027-fee-audit/>
+- Chrome Web Store 商品页：<https://chromewebstore.google.com/detail/ckiamkacaknkaoeenndbeadgcfomnnmj>
+
+## 2027 费用审计专题素材
+
+- `2027-fee-audit/index.html`：围绕 Fee Preview 周期对比、Settlement V2、证据链和行动清单的静态落地页；
+- `assets/2027-fee-audit-hero-1280x800.png`：真实扩展费用审计首图；
+- `assets/quick-review-hero-1280x800.png`：真实扩展快速复核首图；
+- `assets/seller-report-review-45s-demo.webm`：45 秒合成数据演示视频，无真实卖家或买家数据。
 
 ## 分发与支持边界
 

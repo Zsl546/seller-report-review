@@ -1,0 +1,425 @@
+<!doctype html>
+<!--
+  文件：2027 Fee Change Audit Pack 专题落地页。
+  语言与运行环境：HTML5 + 静态 CSS，由 GitHub Pages 静态托管，不执行脚本，不收集表单数据。
+  命名格式：目录名使用 kebab-case；页面组件复用 site.css 与 fee-audit.css 的语义类名。
+  功能目的：围绕 2027 费用变化场景解释产品输入、规则、证据链、行动清单、隐私边界和安装入口。
+  实现逻辑：用真实扩展截图与 45 秒合成数据视频展示流程，再按规则、工作流、ZIP 内容和 FAQ 展开说明。
+  设计取舍：以具体问题“哪些 SKU 费用变化后需要复核”替代泛化“AI 报表工具”表述；
+  页面不增加 Cookie、分析脚本或远程依赖，搜索引擎可读取全部静态文案。
+  数据与安全边界：页面只展示虚构 fixture 截图与视频；不接收报表、账号、Cookie 或订单数据。
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Compare 2027 and 2026 Seller Central Fee Preview reports locally, trace fee, settlement and margin findings, and export an action checklist. No report upload."
+    />
+    <title>2027 Amazon FBA Fee Change Audit — Local Seller Central Checker</title>
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="stylesheet" href="../assets/fee-audit.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="../" aria-label="Seller Report Review home">
+          <img src="../assets/icon.svg" alt="" width="36" height="36" />
+          <span>Seller Report Review</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a aria-current="page" href="./">2027 Fee Audit</a>
+          <a href="../privacy/">Privacy</a>
+          <a href="../support/">Support</a>
+          <a
+            class="nav-cta"
+            href="https://chromewebstore.google.com/detail/ckiamkacaknkaoeenndbeadgcfomnnmj"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Install free Beta
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="audit-hero shell">
+        <div>
+          <span class="audit-kicker">LOCAL 2027 FEE AUDIT · PUBLIC BETA</span>
+          <h1>See which SKUs need a second look after the 2027 fee change.</h1>
+          <p class="lead">
+            Compare 2026 baseline and 2027 current Fee Preview reports, add
+            optional Settlement V2 and COGS files, and trace every fee,
+            settlement and margin finding back to exact source rows. Files stay
+            in your browser.
+          </p>
+          <p class="lead lead-zh">
+            本地对照 2026 基线与 2027 当前 Fee Preview，可选叠加 Settlement V2 和
+            COGS，把费用变化、结算差异和毛利风险追溯到原始文件、行号与列值，并导出行动清单。
+          </p>
+          <div class="actions">
+            <a
+              class="button primary"
+              href="https://chromewebstore.google.com/detail/ckiamkacaknkaoeenndbeadgcfomnnmj"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Install free Beta on Chrome Web Store
+            </a>
+            <a class="button secondary" href="#watch-demo">Watch 45-second demo</a>
+          </div>
+          <ul class="audit-proof" aria-label="Key product boundaries">
+            <li>No report upload</li>
+            <li>No Amazon login</li>
+            <li>No automatic pricing or claim</li>
+          </ul>
+          <p class="fine-print">
+            Unofficial local tool. Not affiliated with or endorsed by Amazon.
+            Public Beta availability may vary by region.
+          </p>
+        </div>
+        <figure class="audit-hero-shot">
+          <img
+            src="../assets/2027-fee-audit-hero-1280x800.png"
+            alt="2027 fee audit results showing matched SKUs, fee changes, settlement differences, data issues, rule IDs and recommended actions."
+            width="1280"
+            height="800"
+          />
+          <figcaption>
+            Real extension UI using synthetic fixtures. No seller, order or buyer
+            data is shown.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="watch-demo" class="video-section shell" aria-labelledby="video-title">
+        <div>
+          <p class="eyebrow">45-SECOND WALKTHROUGH</p>
+          <h2 id="video-title">From a local report to an actionable audit pack</h2>
+          <p>
+            The demo shows session-only mode, local CSV import, explainable
+            review rules, the 2027 fee audit, recommended actions and ZIP export.
+          </p>
+          <p class="lead-zh">
+            演示全程使用合成数据，展示仅会话模式、本地导入、快速复核、费用审计、建议动作与
+            ZIP 行动清单导出，不包含真实卖家或买家信息。
+          </p>
+          <p class="fine-print">
+            The video is silent with step captions. It is a product walkthrough,
+            not an accuracy claim.
+          </p>
+        </div>
+        <figure class="video-frame">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster="../assets/2027-fee-audit-hero-1280x800.png"
+            aria-label="45-second Seller Report Review Beta product demonstration using synthetic data"
+          >
+            <source
+              src="../assets/seller-report-review-45s-demo.webm"
+              type="video/webm"
+            />
+            Your browser does not support embedded WebM video.
+            <a
+              href="https://chromewebstore.google.com/detail/ckiamkacaknkaoeenndbeadgcfomnnmj"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open the Chrome Web Store listing instead.
+            </a>
+          </video>
+        </figure>
+      </section>
+
+      <section class="section shell" aria-labelledby="rules-title">
+        <div class="section-heading">
+          <p class="eyebrow">EIGHT DETERMINISTIC CHECKS</p>
+          <h2 id="rules-title">What the audit checks</h2>
+          <p>
+            Every finding carries a stable rule ID, source evidence and a
+            recommended next action. The tool does not rebuild Amazon's full
+            rate card or guess missing values.
+          </p>
+        </div>
+        <div class="card-grid rule-grid">
+          <article class="card rule-card">
+            <span class="rule-id">R2027-01</span>
+            <h3>Fulfillment fee increase</h3>
+            <p>Shows the per-unit increase against the 2026 baseline.</p>
+          </article>
+          <article class="card rule-card">
+            <span class="rule-id">R2027-02</span>
+            <h3>Fulfillment fee decrease</h3>
+            <p>Flags reductions so margin and pricing assumptions can be revisited.</p>
+          </article>
+          <article class="card rule-card">
+            <span class="rule-id">R2027-03</span>
+            <h3>$10 and $50 price-band risk</h3>
+            <p>Highlights prices near or crossing fee-band boundaries.</p>
+          </article>
+          <article class="card rule-card">
+            <span class="rule-id">R2027-04</span>
+            <h3>Low-price FBA eligibility risk</h3>
+            <p>Uses the product group and price in the selected report; missing group is marked for confirmation.</p>
+          </article>
+          <article class="card rule-card">
+            <span class="rule-id">R2027-05</span>
+            <h3>Settlement vs estimate difference</h3>
+            <p>Compares comparable referral or fulfillment fee rows with the current estimate.</p>
+          </article>
+          <article class="card rule-card">
+            <span class="rule-id">R2027-06</span>
+            <h3>Missing settlement fee</h3>
+            <p>Prompts a settlement-period check. It is not an automatic underpayment conclusion.</p>
+          </article>
+          <article class="card rule-card">
+            <span class="rule-id">R2027-07</span>
+            <h3>Post-audit margin risk</h3>
+            <p>Calculates unit margin when price, fees and COGS are complete.</p>
+          </article>
+          <article class="card rule-card">
+            <span class="rule-id">R2027-08</span>
+            <h3>Data issue</h3>
+            <p>Surfaces bad amounts, missing fields, duplicate SKUs and currency conflicts.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" aria-labelledby="workflow-title">
+        <div class="section-heading">
+          <p class="eyebrow">EVIDENCE FIRST</p>
+          <h2 id="workflow-title">From four files to one review action list</h2>
+        </div>
+        <div class="workflow-grid">
+          <article class="card workflow-card">
+            <span class="step-index">STEP 01</span>
+            <h3>Load both Fee Preview files</h3>
+            <p>2026 baseline and 2027 current reports are required; field mapping stays editable.</p>
+          </article>
+          <article class="card workflow-card">
+            <span class="step-index">STEP 02</span>
+            <h3>Add optional context</h3>
+            <p>Settlement V2 and COGS add actual-fee and margin evidence when you have them.</p>
+          </article>
+          <article class="card workflow-card">
+            <span class="step-index">STEP 03</span>
+            <h3>Join by exact SKU</h3>
+            <p>Duplicate keys, multiple candidates, currency conflicts and out-of-scope rows stay visible.</p>
+          </article>
+          <article class="card workflow-card">
+            <span class="step-index">STEP 04</span>
+            <h3>Export and assign</h3>
+            <p>Download one ZIP and track open actions with owner, due date and review notes.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" aria-labelledby="pack-title">
+        <div class="section-heading">
+          <p class="eyebrow">ONE LOCAL ZIP</p>
+          <h2 id="pack-title">What is inside the audit pack</h2>
+          <p>All files are generated locally in browser memory when you choose Export.</p>
+        </div>
+        <div class="pack-grid">
+          <article class="pack-file">
+            <code>summary.json</code>
+            <p>Thresholds, counts and settlement availability status without SKU or file-name details.</p>
+          </article>
+          <article class="pack-file">
+            <code>findings.csv</code>
+            <p>Rules, amounts, evidence completeness, source references and clear review reasons.</p>
+          </article>
+          <article class="pack-file">
+            <code>action-checklist.csv</code>
+            <p>Stable action codes, manual-confirmation flag, owner, due date, notes and open status.</p>
+          </article>
+          <article class="pack-file">
+            <code>unmatched.csv</code>
+            <p>Single-side SKUs, duplicate keys, currency conflicts, multiple candidates and excluded lines.</p>
+          </article>
+          <article class="pack-file">
+            <code>input-manifest.json</code>
+            <p>Input type, display name, row count, field mapping and SHA-256 file digest.</p>
+          </article>
+          <article class="pack-file">
+            <code>README.txt</code>
+            <p>Plain-language scope, order-ID status and human-review disclaimer.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell split-section" aria-labelledby="privacy-title">
+        <div>
+          <p class="eyebrow">PRIVACY BY DESIGN</p>
+          <h2 id="privacy-title">Your reports stay in your browser</h2>
+          <p>
+            The extension requests only <code>storage</code> and
+            <code>sidePanel</code>. It does not request Amazon host permissions,
+            inspect visited pages, connect to Seller Central, or send report rows
+            to the developer.
+          </p>
+          <p class="lead-zh">
+            扩展只申请本地存储和侧边栏权限，不读取 Amazon 页面、不登录 Seller Central，
+            也不向开发者上传报表内容。用户选择“仅本次会话使用”时，不写入扩展存储。
+          </p>
+          <a class="text-link" href="../privacy/">Read the full privacy policy →</a>
+        </div>
+        <aside class="audit-boundary">
+          <h3>Local storage keeps</h3>
+          <ul class="check-list">
+            <li>Accepted disclosure version and interface language</li>
+            <li>Review and audit thresholds</li>
+            <li>Last-run time and non-sensitive counters</li>
+          </ul>
+          <h3>Local storage never keeps</h3>
+          <ul class="cross-list">
+            <li>Original rows, report file names or exported ZIPs</li>
+            <li>SKU, fee, cost, inventory or order details</li>
+            <li>Amazon credentials, cookies or buyer information</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="section shell" aria-labelledby="screens-title">
+        <div class="section-heading">
+          <p class="eyebrow">REAL UI · SYNTHETIC DATA</p>
+          <h2 id="screens-title">See the review flow in context</h2>
+        </div>
+        <div class="showcase-grid">
+          <figure class="showcase-card">
+            <img
+              src="../assets/quick-review-hero-1280x800.png"
+              alt="Quick review results with summary counts and SKU-level reasons for price, margin, status and stock."
+              width="1280"
+              height="800"
+              loading="lazy"
+            />
+            <figcaption>
+              Quick review: five synthetic SKUs, four review items and one clear item.
+            </figcaption>
+          </figure>
+          <figure class="showcase-card">
+            <img
+              src="../assets/2027-fee-audit-hero-1280x800.png"
+              alt="2027 fee audit findings with rule IDs, recommended actions and evidence completeness."
+              width="1280"
+              height="800"
+              loading="lazy"
+            />
+            <figcaption>
+              2027 audit: fee changes, settlement differences, margin risk and data issues in one view.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section shell" aria-labelledby="faq-title">
+        <div class="section-heading">
+          <p class="eyebrow">COMMON QUESTIONS</p>
+          <h2 id="faq-title">What the audit does and does not do</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Does the extension connect to Seller Central or change my listings?</summary>
+            <p>
+              No. You select exported CSV or XLSX files. The extension does not
+              log in, inspect web pages, submit claims, reprice, refund, or modify
+              Seller Central.
+            </p>
+          </details>
+          <details>
+            <summary>Is this an official Amazon tool?</summary>
+            <p>
+              No. Seller Report Review is an independent, unofficial local tool
+              and is not affiliated with or endorsed by Amazon.
+            </p>
+          </details>
+          <details>
+            <summary>Does the audit prove an underpayment claim?</summary>
+            <p>
+              No. Findings are human-review aids. Confirm the settlement period,
+              original rows, mappings and business context before taking action.
+            </p>
+          </details>
+          <details>
+            <summary>Can I use it before January 15, 2027?</summary>
+            <p>
+              Yes. You can compare 2026 and 2027 Fee Preview files and test the
+              workflow. Before January 15, 2027, real settlement data under the new
+              rates is not available, so an imported Settlement V2 file is marked
+              as historical or validation-only.
+            </p>
+          </details>
+          <details>
+            <summary>Which reports can I import?</summary>
+            <p>
+              The audit expects Fee Preview, optional Settlement V2, and optional
+              COGS CSV or XLSX files. Column names can be reviewed and corrected
+              with the field-mapping controls.
+            </p>
+          </details>
+        </div>
+        <p class="audit-disclaimer">
+          <strong>Scope limit:</strong> The first version compares comparable
+          referral and fulfillment fee rows. Multiple settlement candidates or
+          duplicate SKUs are surfaced for manual review and are not automatically
+          aggregated. Before 2027-01-15, real new-rate settlement differences
+          cannot be validated.
+        </p>
+      </section>
+
+      <section class="shell beta-panel audit-cta" aria-labelledby="cta-title">
+        <div>
+          <p class="eyebrow">FREE PUBLIC BETA</p>
+          <h2 id="cta-title">Try the 2027 fee audit with your own exported report</h2>
+          <p>
+            Install from Chrome Web Store, choose session-only mode if you do not
+            want local storage, and test with a synthetic or fully de-identified
+            report first. Feedback:
+            <a href="mailto:ZhuShiLongWork@outlook.com">ZhuShiLongWork@outlook.com</a>.
+          </p>
+        </div>
+        <a
+          class="button"
+          href="https://chromewebstore.google.com/detail/ckiamkacaknkaoeenndbeadgcfomnnmj"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Chrome Web Store
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <strong>Seller Report Review</strong>
+          <p>Unofficial local report review for Seller Central exports.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="../">Home</a>
+          <a href="../privacy/">Privacy</a>
+          <a href="../support/">Support</a>
+          <a
+            href="https://chromewebstore.google.com/detail/ckiamkacaknkaoeenndbeadgcfomnnmj"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chrome Web Store
+          </a>
+        </nav>
+      </div>
+      <div class="shell footer-meta">
+        <span>Last updated: 2026-12-19</span>
+        <span>No analytics, advertising or tracking scripts on this site.</span>
+      </div>
+    </footer>
+  </body>
+</html>
