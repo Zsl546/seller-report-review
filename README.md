@@ -9,7 +9,7 @@
 - 支持：<https://zsl546.github.io/seller-report-review/support/>
 - 公开 Beta 说明：<https://zsl546.github.io/seller-report-review/beta/>
 - 2027 费用审计专题页：<https://zsl546.github.io/seller-report-review/2027-fee-audit/>
-- Chrome Web Store 商品页：<https://chromewebstore.google.com/detail/ckiamkacaknkaoeenndbeadgcfomnnmj>
+- Chrome Web Store 商品页：<https://chromewebstore.google.com/detail/ckiamkacaknkoaeenndbcadgcfomnmdj>
 
 ## 2027 费用审计专题素材
 
