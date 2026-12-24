@@ -4,7 +4,8 @@
   语言与运行环境：HTML5 + 静态 CSS，由 GitHub Pages 静态托管，不执行脚本，不收集表单数据。
   命名格式：目录名使用 kebab-case；页面组件复用 site.css 与 fee-audit.css 的语义类名。
   功能目的：围绕 2027 费用变化场景解释产品输入、规则、证据链、行动清单、隐私边界和安装入口。
-  实现逻辑：用真实扩展截图与 45 秒合成数据视频展示流程，再按规则、工作流、ZIP 内容和 FAQ 展开说明。
+  实现逻辑：用真实扩展截图与约 60 秒合成数据视频展示流程，视频包含本机 Mock SP-API
+  商品自选、预演与确认片段，再按规则、工作流、ZIP 内容和 FAQ 展开说明。
   设计取舍：以具体问题“哪些 SKU 费用变化后需要复核”替代泛化“AI 报表工具”表述；
   页面不增加 Cookie、分析脚本或远程依赖，搜索引擎可读取全部静态文案。
   数据与安全边界：页面只展示虚构 fixture 截图与视频；不接收报表、账号、Cookie 或订单数据。
@@ -71,12 +72,12 @@
             >
               Install free Beta on Chrome Web Store
             </a>
-            <a class="button secondary" href="#watch-demo">Watch 45-second demo</a>
+            <a class="button secondary" href="#watch-demo">Watch 60-second demo</a>
           </div>
           <ul class="audit-proof" aria-label="Key product boundaries">
             <li>No report upload</li>
             <li>No Amazon login</li>
-            <li>No automatic pricing or claim</li>
+            <li>SP-API actions require SKU selection, preview and explicit confirmation</li>
           </ul>
           <p class="fine-print">
             Unofficial local tool. Not affiliated with or endorsed by Amazon.
@@ -99,18 +100,22 @@
 
       <section id="watch-demo" class="video-section shell" aria-labelledby="video-title">
         <div>
-          <p class="eyebrow">45-SECOND WALKTHROUGH</p>
-          <h2 id="video-title">From a local report to an actionable audit pack</h2>
+          <p class="eyebrow">60-SECOND WALKTHROUGH</p>
+          <h2 id="video-title">From a local report to explicit confirmation</h2>
           <p>
             The demo shows session-only mode, local CSV import, explainable
-            review rules, the 2027 fee audit, recommended actions and ZIP export.
+            review rules, the 2027 fee audit and ZIP export. It then connects
+            to a local Mock SP-API backend to show user-selected SKUs,
+            VALIDATION_PREVIEW and the separate confirmation step.
           </p>
           <p class="lead-zh">
             演示全程使用合成数据，展示仅会话模式、本地导入、快速复核、费用审计、建议动作与
-            ZIP 行动清单导出，不包含真实卖家或买家信息。
+            ZIP 行动清单导出，并用本机 Mock 后端展示商品自选、预演与二次确认，
+            不连接真实 Amazon 店铺，也不包含真实卖家或买家信息。
           </p>
           <p class="fine-print">
-            The video is silent with step captions. It is a product walkthrough,
+            The SP-API segment uses a local Mock backend and synthetic fixtures.
+            It does not prove a real Amazon store write or approval, and it is
             not an accuracy claim.
           </p>
         </div>
@@ -120,10 +125,10 @@
             playsinline
             preload="metadata"
             poster="../assets/2027-fee-audit-hero-1280x800.png"
-            aria-label="45-second Seller Report Review Beta product demonstration using synthetic data"
+            aria-label="60-second Seller Report Review Beta product demonstration using synthetic data and a local Mock SP-API backend"
           >
             <source
-              src="../assets/seller-report-review-45s-demo.webm"
+              src="../assets/seller-report-review-60s-demo.webm"
               type="video/webm"
             />
             Your browser does not support embedded WebM video.

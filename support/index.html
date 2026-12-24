@@ -99,6 +99,51 @@
           <p>
             Reports are parsed in the extension page on your device. The current
             version does not upload report files or rows to the developer.
+            The only network request is the optional model strategy request
+            that you explicitly trigger with “Generate strategy” after entering
+            your own model endpoint (OpenAI-compatible, Anthropic Claude, Google
+            Gemini or Azure OpenAI) and API key.
+          </p>
+        </details>
+
+        <details>
+          <summary>How does batch review work?</summary>
+          <p>
+            Quick Review accepts up to six CSV/XLSX tables in one session. Tick
+            any one table or several tables; each keeps its own editable field
+            mapping. “Start review” only processes the ticked tables and labels
+            each result with its source file. A seventh file is rejected with a
+            visible message.
+          </p>
+        </details>
+
+        <details>
+          <summary>How does the optional model API key work?</summary>
+          <p>
+            Choose a provider preset (OpenAI, Anthropic Claude, Google Gemini,
+            DeepSeek, OpenRouter, Qwen, Kimi, GLM, SiliconFlow, Volcengine Ark,
+            Tencent Hunyuan, xAI, Groq, Mistral, Azure OpenAI, Ollama, LM Studio)
+            or enter your own OpenAI-compatible base URL, model name and API
+            key, then click “Generate strategy”. Chrome asks for permission limited
+            to that endpoint origin. Nothing is sent before the click and there
+            is no chat box. Only normalized product values of the ticked tables,
+            matched rules and product memory relevant to those SKUs are sent —
+            never file names, order IDs, buyer information or cookies. The
+            model returns only five fixed fields (SKU, price action, inventory
+            action, inventory loss risk, target margin percent) and its output
+            is never executed automatically. You pay your model provider
+            directly.
+          </p>
+        </details>
+
+        <details>
+          <summary>What is product memory?</summary>
+          <p>
+            From the strategy output window you can save a SKU's strategy and
+            add your own short note. Each SKU keeps one entry, up to 200
+            entries. Relevant entries are automatically provided to the model
+            on each strategy request, and you can edit, delete or clear them at
+            any time.
           </p>
         </details>
 
@@ -134,8 +179,12 @@
         <details>
           <summary>Does the extension change prices or inventory?</summary>
           <p>
-            No. It only produces review results and a CSV export. It does not
-            update Seller Central.
+            Not automatically. CSV buttons only generate local checklists marked
+            “Pending manual confirmation (not executed)”. You may connect a
+            self-hosted SP-API backend; each preview opens a product chooser, only ticked SKUs run VALIDATION_PREVIEW, and you explicitly
+            confirm ready price or seller-fulfilled quantity actions. Nothing is
+            submitted before that confirmation; FBA inventory and missing
+            numeric targets are blocked.
           </p>
         </details>
 
@@ -143,9 +192,13 @@
           <summary>What is stored locally?</summary>
           <p>
             The extension stores the accepted disclosure version, your
-            language, review rules, the last-run time and non-sensitive result
-            counts. It does not store report file names, report rows, SKU or
-            monetary values, review reasons or exported CSV content.
+            language, review rules, the last-run time, non-sensitive result
+            counts, the model settings and product memory you explicitly
+            save, and a session-only SP-API connection token after you connect
+            your backend. Your own API key stays in browser session storage unless you
+            tick “Remember API key on this device” (unencrypted, clearable at
+            any time). It does not store report file names, report rows, review
+            reasons or exported CSV content.
           </p>
         </details>
 
@@ -191,8 +244,24 @@
           Cookie、订单号或买家信息；示例请使用虚构 SKU 和虚构数值。
         </p>
         <p>
-          扩展不会读取 Amazon 页面、不会登录 Seller Central，也不会自动改价、
-          改库存或修改 Listing。报表只在当前浏览器会话中本地处理。
+          扩展不会申请 Amazon 域名权限、不会读取 Amazon 页面或 Cookie，也不会模拟点击 Seller Central。
+          报表只在当前浏览器会话中本地处理；可选 SP-API 操作必须由你配置自托管后端、完成 OAuth，并在点击预演后自行勾选商品，再核对官方预演结果并确认。
+        </p>
+        <p>
+          快速复核一次会话最多添加 6 份 CSV/XLSX 表格，可勾选任意一个或多个表格分别或一起检查，
+          每个表格保留独立字段映射；“开始检查”只处理已勾选表格并标注来源文件。
+        </p>
+        <p>
+          可选 AI 策略内置主流服务商预设（OpenAI、Anthropic Claude、Google Gemini、DeepSeek、OpenRouter、阿里云百炼 Qwen、Kimi、智谱 GLM、硅基流动、火山方舟、腾讯混元、xAI、Groq、Mistral、Azure OpenAI、Ollama、LM Studio），也可自行填写 OpenAI 兼容接口地址、模型名和 API Key，并点击“生成策略”才会
+          由浏览器直接请求该接口；Chrome 仅按该域名申请可选主机权限。请求只含已勾选表格的规范化
+          商品数值、规则命中和相关产品记忆，不含文件名、订单号、买家信息或 Cookie；模型只返回五个
+          固定字段。产品记忆只保存你主动点击“存入”的策略与备注，每个 SKU 一条、最多 200 条，
+          每次调用模型时自动呈递相关记忆。
+        </p>
+        <p>
+          “一键盘货”“一键上下架”“一键改价”的 CSV 仍只用于人工复核。连接自托管 SP-API 后端后，
+          可先预演价格或卖家自配送可售数量，只有再次点击确认后才会提交 Amazon；FBA 库存、
+          缺少数字目标和人工复核项会被阻断。
         </p>
         <p>
           2027 费用审计模式支持导入 2026 基线费用、2027 当前费用，以及可选的

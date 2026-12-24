@@ -45,7 +45,7 @@
           Seller Report Review is an independent browser extension for locally
           reviewing reports that a user chooses to export from Seller Central.
         </p>
-        <p class="policy-date">Last updated: 2026-12-19</p>
+        <p class="policy-date">Last updated: 2026-12-23</p>
       </header>
 
       <aside class="notice">
@@ -53,11 +53,14 @@
         <p>
           The extension processes selected reports locally. The developer does
           not receive report files, rows or exported CSVs, and the extension
-          does not connect to Seller Central or read Amazon accounts, cookies
-          or visited pages. A selected report may contain order or personal
-          information chosen by the user, so process only reports you are
-          authorized to use. This website has no analytics, advertising or
-          tracking scripts.
+          does not read Amazon accounts, cookies or visited pages and never
+          simulates clicks in Seller Central. The optional strategy feature only contacts the
+          model API endpoint that you configure with your own API key
+          (OpenAI-compatible services, Anthropic Claude, Google Gemini or Azure
+          OpenAI), and only after you click “Generate strategy”. Optional SP-API actions contact only your self-hosted backend, after OAuth, a validation preview and your explicit confirmation. A selected report may
+          contain order or personal information chosen by the user, so process
+          only reports you are authorized to use. This website has no
+          analytics, advertising or tracking scripts.
         </p>
       </aside>
 
@@ -80,9 +83,11 @@
         <h2>2. Report data handled by the extension</h2>
         <p>
           A user may select CSV or XLSX reports exported from Seller Central.
-          In the optional 2027 Fee Change Audit Pack mode, the user may select a
-          2026 baseline Fee Preview, a 2027 current Fee Preview, an optional
-          Settlement V2 report and an optional COGS report.
+          In Quick Review, up to six tables can be added to the current page
+          session, and the user can tick any one table or several tables for a
+          local review. In the optional 2027 Fee Change Audit Pack mode, the
+          user may select a 2026 baseline Fee Preview, a 2027 current Fee
+          Preview, an optional Settlement V2 report and an optional COGS report.
           Depending on the report exported by the user, the file may contain
           business, financial, order-related or personal information such as
           SKU, ASIN, price, fees, landed cost, inventory, listing status, order
@@ -96,13 +101,16 @@
           <li>show review reasons and missing fields; and</li>
           <li>generate a CSV checklist when the user chooses to export it; and</li>
           <li>run deterministic local fee-audit rules and generate a local ZIP audit pack, including a generated action checklist, when the user chooses to export it.</li>
+          <li>optionally send normalized product values of the ticked tables, rule codes and saved product memory to the user's own model endpoint when the user clicks “Generate strategy”, and show the fixed five-field strategy suggestion;</li>
+          <li>export one-click action checklists (stocktake, listing status, price) as local CSV drafts; and</li>
+          <li>when you connect a self-hosted SP-API backend and authorize Amazon, a preview button opens a product chooser; only the ticked SKUs, action codes, current values and target values are sent to VALIDATION_PREVIEW. After you explicitly confirm ready actions, the backend calls Amazon's official API for price or seller-fulfilled available quantity. FBA inventory, missing targets and manual-review items are blocked.</li>
         </ul>
         <p>
           Report content is processed in the extension page memory. The
           developer does not receive, collect or have human access to the
           imported reports, their rows or the exported review CSV or audit-pack ZIP. The extension
-          does not connect to Seller Central or read Amazon accounts, cookies
-          or visited pages.
+          does not request Amazon host permissions, read Amazon accounts, cookies
+          or visited pages, or simulate Seller Central clicks. The optional model endpoint and self-hosted SP-API backend are chosen and operated by the user; the developer does not operate or receive data from them.
         </p>
       </section>
 
@@ -134,7 +142,10 @@
           <li>the selected interface language;</li>
           <li>review thresholds and allowed listing statuses;</li>
           <li>2027 audit thresholds and minimum-evidence preference; and</li>
-          <li>the last-run time and non-sensitive result counters.</li>
+          <li>the last-run time and non-sensitive result counters;</li>
+          <li>the non-secret model settings the user explicitly saves (provider preset, endpoint base URL, model name, whether to remember the API key);</li>
+          <li>the product memory the user explicitly saves from the strategy output window (one entry per SKU: the five fixed strategy fields, an optional short note and timestamps), limited to 200 entries; and</li>
+          <li>the user's API key only if the user ticks “Remember API key on this device”; otherwise the key stays in <code>chrome.storage.session</code> and is cleared when the browser session ends.</li>
         </ul>
         <p>
           The extension does not store original report rows, report file names,
@@ -142,9 +153,10 @@
           content, Amazon credentials, cookies, order identifiers or buyer data.
           Order identifiers are excluded from audit exports unless explicitly
           enabled by the user. Users can remove stored language,
-          rules, counters and the consent record with the “Clear local summary
-          and rules” action. Removing the extension also removes extension
-          storage according to Chrome behavior.
+          rules, counters, saved model settings, saved API key, product memory
+          and the consent record with the “Clear local summary and rules”
+          action. Removing the extension also removes extension storage
+          according to Chrome behavior.
         </p>
         <p>
           In session-only mode, the extension writes none of these values to
@@ -156,16 +168,40 @@
       <section>
         <h2>5. Network activity and third parties</h2>
         <p>
-          The current extension does not contain advertising, analytics,
-          tracking pixels, remote code or third-party scripts. It does not send
-          report data to a network service and does not request Amazon host
-          permissions.
+          The extension does not contain advertising, analytics, tracking
+          pixels, remote code or third-party scripts, and it never goes online
+          by itself. The single network request is the optional model strategy
+          request that the user explicitly triggers by clicking “Generate
+          strategy” after entering their own model endpoint base URL, model
+          name and API key. Supported protocols are OpenAI-compatible chat
+          completions (for example OpenAI, DeepSeek, OpenRouter, Qwen, Kimi,
+          Zhipu GLM, SiliconFlow, Volcengine Ark, Tencent Hunyuan, xAI, Groq,
+          Mistral, local Ollama or LM Studio), Anthropic Claude, Google Gemini
+          and Azure OpenAI.
         </p>
         <p>
-          If a future version introduces network collection or remote
-          processing, this policy and the Chrome Web Store data disclosures
-          will be updated before release, with consent requested where
-          required.
+          Before contacting a new endpoint domain, Chrome asks the user to
+          grant an optional host permission limited to that origin; clearing
+          the model settings releases it. The request goes directly from the
+          browser to the endpoint the user configured, not to the developer.
+          Its payload contains only the normalized product values of the ticked
+          tables (SKU, ASIN, listing status, fulfillment channel, price, fees,
+          landed cost, inventory, lead time and rule codes), the user's review
+          thresholds, and the product memory entries relevant to those SKUs. It
+          does not contain original report rows, file names, order identifiers,
+          buyer information, cookies or the API key outside the
+          provider-specific authentication header (for example Authorization,
+          x-api-key, x-goog-api-key or api-key). The model output is restricted to five fixed strategy fields
+          and is shown as a suggestion; nothing is executed automatically on
+          any platform.
+        </p>
+        <p>
+          The developer does not operate the model endpoint and does not
+          receive the request or its response. Review your model provider's
+          terms before enabling this feature. If a future version introduces
+          any other network collection or remote processing, this policy and
+          the Chrome Web Store data disclosures will be updated before release,
+          with consent requested where required.
         </p>
       </section>
 
@@ -219,10 +255,15 @@
         <h2>9. Security</h2>
         <p>
           The extension requests only <code>storage</code> and
-          <code>sidePanel</code> permissions. It does not request Amazon host
-          permissions. Report parsing occurs in the browser session, and the
-          extension does not insert untrusted HTML into the interface.
-          Temporary Blob URLs used for CSV download are released after use.
+          <code>sidePanel</code> static permissions, plus optional host
+          permissions requested per origin only when the user configures their
+          own model endpoint. It does not request Amazon host permissions.
+          Report parsing occurs in the browser session, and the extension does
+          not insert untrusted HTML into the interface, including model output.
+          Temporary Blob URLs used for CSV download are released after use. The
+          API key stays in browser session storage by default; remembering it
+          in local extension storage is opt-in, unencrypted and can be cleared
+          at any time.
         </p>
         <p>
           No system can eliminate every risk. Users should import only reports
@@ -272,15 +313,22 @@
         <p>
           Seller Report Review 是独立开发者 ZSL（GitHub：@Zsl546）维护的非官方工具。
           用户主动选择的 Seller Central CSV/XLSX 报表只在浏览器扩展页面内解析和检查；
-          开发者不接收报表内容或导出 CSV，扩展也不会连接 Seller Central，
-          不会读取 Amazon 账号、Cookie 或用户访问的网页。报表中可能包含用户
+          开发者不接收报表内容或导出 CSV，扩展不会申请 Amazon 域名权限、
+          不会读取 Amazon 账号、Cookie 或用户访问的网页，也不会模拟点击 Seller Central。报表中可能包含用户
           主动提供的业务、订单或个人信息，用户应只处理自己有权使用的报表。
         </p>
         <p>
           用户选择同意后，扩展本地仅保存已确认的数据处理披露版本、界面语言、复核规则、
-          2027 审计阈值、最近运行时间和结果计数。扩展不保存
+          2027 审计阈值、最近运行时间、结果计数、用户主动保存的模型配置与产品记忆，
+          以及连接自托管 SP-API 后端后仅本次浏览器会话有效的 connection token。
+          API Key 默认只保存在浏览器会话存储，只有用户勾选“在本机记住”才会写入本地且未加密、可随时清除。
+          扩展不保存
           报表文件名、报表行、复核原因、审计证据或导出内容，也不包含广告、分析 SDK、远程代码
           或第三方跟踪脚本。
+        </p>
+        <p>
+          “生成策略”只有在用户填写模型接口并点击按钮后才会发起请求；请求只包含规范化商品数值、规则命中和相关产品记忆。可选的 SP-API 操作只有在用户配置自托管后端、完成 OAuth，并在点击预演按钮后自行勾选商品，才会把选中 SKU、动作码、当前值和目标值送入
+          VALIDATION_PREVIEW；核对后再明确确认，后端才调用 Amazon 官方接口。扩展不申请 Amazon 域名权限、不读取 Cookie、不模拟网页点击，FBA 库存和缺少目标值的动作会被阻断。
         </p>
         <p>
           在处理文件前，扩展会要求用户选择“我理解并同意”或“我不同意收集数据，仅本次会话使用”。

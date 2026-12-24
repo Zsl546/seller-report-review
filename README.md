@@ -16,7 +16,8 @@
 - `2027-fee-audit/index.html`：围绕 Fee Preview 周期对比、Settlement V2、证据链和行动清单的静态落地页；
 - `assets/2027-fee-audit-hero-1280x800.png`：真实扩展费用审计首图；
 - `assets/quick-review-hero-1280x800.png`：真实扩展快速复核首图；
-- `assets/seller-report-review-45s-demo.webm`：45 秒合成数据演示视频，无真实卖家或买家数据。
+- `assets/spapi-sku-choice-hero-1280x800.png`：本机 Mock SP-API 下的真实商品自选界面截图；
+- `assets/seller-report-review-60s-demo.webm`：约 62 秒合成数据演示视频；SP-API 片段只连接本机 Mock 后端，无真实卖家、订单或买家数据，也不代表真实 Amazon 店铺写入已验证。
 
 ## 分发与支持边界
 
@@ -41,4 +42,4 @@ python -m http.server 8080
 - 不加载远程字体、分析脚本、广告或 Cookie；
 - 不在静态文件中保存 GitHub Token 或表单服务密钥；
 - 公开站点不收集报表、账号、Cookie、订单或买家数据；
-- 扩展的报表处理仍完全在用户浏览器本地完成。
+- CSV/XLSX 解析与规则判断在用户浏览器本地完成；只有用户主动点击自有模型按钮或已配置的 SP-API 后端时，对应数据才会发往用户指定的目标。
