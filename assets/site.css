@@ -9,18 +9,19 @@
  * 数据与安全边界：样式不包含报表数据、脚本、外部 URL 或动态执行能力。
  */
 :root {
-  --ink: #12231f;
-  --muted: #5d6e69;
-  --paper: #f7f3ea;
-  --surface: #fffdf8;
-  --line: #d9ddd5;
-  --teal: #075e54;
-  --teal-soft: #dff1eb;
-  --amber: #9a5b08;
-  --amber-soft: #fff0cf;
-  --danger: #8c2c24;
-  --danger-soft: #fde7e3;
-  --shadow: 0 18px 50px rgb(18 35 31 / 9%);
+  /* 墨绿色主题使用浅色正文、深绿色表面与薄荷绿强调色，确保正文和链接在深底上可读。 */
+  --ink: #eef7f2;
+  --muted: #b3cbbf;
+  --paper: #0b3027;
+  --surface: #123d33;
+  --line: rgb(226 244 235 / 18%);
+  --teal: #72dcc0;
+  --teal-soft: #16483c;
+  --amber: #f2bd66;
+  --amber-soft: #3b2d16;
+  --danger: #ff9d92;
+  --danger-soft: #46231f;
+  --shadow: 0 22px 58px rgb(0 15 11 / 36%);
   --radius: 20px;
   --shell: 1120px;
 }
@@ -37,8 +38,11 @@ body {
   margin: 0;
   color: var(--ink);
   background:
-    radial-gradient(circle at 10% 0%, #e2f0e9 0, transparent 28rem),
-    linear-gradient(180deg, #fcfaf4 0%, var(--paper) 52%, #f0eee6 100%);
+    radial-gradient(circle at 12% 0%, rgb(75 174 143 / 24%) 0, transparent 30rem),
+    radial-gradient(circle at 88% 100%, rgb(18 92 74 / 28%) 0, transparent 34rem),
+    linear-gradient(180deg, #0f3d31 0%, var(--paper) 48%, #061d18 100%);
+  background-color: var(--paper);
+  background-attachment: fixed;
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Noto Sans SC", "Microsoft YaHei", sans-serif;
@@ -59,7 +63,8 @@ code {
   padding: 0.12rem 0.38rem;
   border: 1px solid var(--line);
   border-radius: 0.45rem;
-  background: #f2f3ee;
+  color: #c7eee0;
+  background: rgb(4 24 19 / 55%);
   font-size: 0.92em;
 }
 
@@ -75,8 +80,8 @@ code {
   z-index: 20;
   padding: 0.6rem 0.8rem;
   border-radius: 0.5rem;
-  color: white;
-  background: var(--ink);
+  color: #f2fbf7;
+  background: #061d17;
   transform: translateY(-180%);
 }
 
@@ -88,8 +93,8 @@ code {
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid rgb(18 35 31 / 8%);
-  background: rgb(252 250 244 / 88%);
+  border-bottom: 1px solid var(--line);
+  background: rgb(7 36 29 / 88%);
   backdrop-filter: blur(18px);
 }
 
@@ -175,7 +180,7 @@ code {
 
 .lead {
   max-width: 62ch;
-  color: #334941;
+  color: #d7e7df;
   font-size: clamp(1.05rem, 1.6vw, 1.22rem);
 }
 
@@ -210,9 +215,9 @@ code {
 }
 
 .button.primary {
-  color: white;
+  color: #06231d;
   background: var(--teal);
-  box-shadow: 0 12px 25px rgb(7 94 84 / 20%);
+  box-shadow: 0 12px 25px rgb(0 15 11 / 32%);
 }
 
 .button.secondary {
@@ -224,9 +229,9 @@ code {
 .hero-visual {
   margin: 0;
   padding: 0.65rem;
-  border: 1px solid rgb(18 35 31 / 10%);
+  border: 1px solid var(--line);
   border-radius: calc(var(--radius) + 6px);
-  background: rgb(255 253 248 / 72%);
+  background: rgb(18 61 51 / 86%);
   box-shadow: var(--shadow);
   transform: rotate(1deg);
 }
@@ -270,9 +275,9 @@ h3 {
 
 .card {
   padding: 1.5rem;
-  border: 1px solid rgb(18 35 31 / 10%);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgb(255 253 248 / 82%);
+  background: rgb(18 61 51 / 88%);
 }
 
 .card-number {
@@ -304,7 +309,7 @@ h3 {
 
 .boundary-card {
   padding: 1.6rem;
-  border: 1px solid rgb(7 94 84 / 16%);
+  border: 1px solid rgb(114 220 192 / 24%);
   border-radius: var(--radius);
   background: var(--teal-soft);
 }
@@ -338,6 +343,7 @@ h3 {
   margin-bottom: clamp(3rem, 7vw, 6rem);
   padding: clamp(1.7rem, 4vw, 3rem);
   border-radius: calc(var(--radius) + 6px);
+  border: 1px solid rgb(114 220 192 / 22%);
   color: white;
   background:
     linear-gradient(120deg, rgb(7 94 84 / 96%), rgb(13 82 75 / 96%)),
@@ -355,7 +361,7 @@ h3 {
 }
 
 .beta-panel .button {
-  color: var(--teal);
+  color: #083b30;
   background: white;
   white-space: nowrap;
 }
@@ -392,13 +398,13 @@ h3 {
 .notice {
   max-width: 860px;
   padding: 1.2rem 1.3rem;
-  border: 1px solid rgb(7 94 84 / 18%);
+  border: 1px solid rgb(114 220 192 / 24%);
   border-radius: 16px;
   background: var(--teal-soft);
 }
 
 .notice.warning {
-  border-color: rgb(154 91 8 / 24%);
+  border-color: rgb(242 189 102 / 32%);
   background: var(--amber-soft);
 }
 
@@ -442,8 +448,8 @@ details p {
 }
 
 .site-footer {
-  border-top: 1px solid rgb(18 35 31 / 10%);
-  background: #13231f;
+  border-top: 1px solid var(--line);
+  background: #061d18;
   color: #dce9e4;
 }
 

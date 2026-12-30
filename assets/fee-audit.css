@@ -41,7 +41,7 @@
 .audit-hero-shot {
   margin: 0;
   padding: 0.55rem;
-  border: 1px solid rgb(18 35 31 / 12%);
+  border: 1px solid var(--line);
   border-radius: calc(var(--radius) + 5px);
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -86,7 +86,7 @@
 .video-frame {
   margin: 0;
   padding: 0.55rem;
-  border: 1px solid rgb(18 35 31 / 12%);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #102a25;
   box-shadow: var(--shadow);
@@ -146,9 +146,9 @@
 
 .pack-file {
   padding: 1.25rem;
-  border: 1px solid rgb(18 35 31 / 10%);
+  border: 1px solid var(--line);
   border-radius: 16px;
-  background: rgb(255 253 248 / 86%);
+  background: rgb(18 61 51 / 88%);
 }
 
 .pack-file code {
@@ -172,7 +172,7 @@
 .showcase-card {
   margin: 0;
   padding: 0.65rem;
-  border: 1px solid rgb(18 35 31 / 10%);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -208,7 +208,7 @@
   border-left: 4px solid var(--amber);
   border-radius: 0 12px 12px 0;
   background: var(--amber-soft);
-  color: #5f430f;
+  color: #ffe2aa;
   font-size: 0.93rem;
 }
 
