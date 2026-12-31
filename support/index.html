@@ -30,6 +30,7 @@
           <span>Seller Report Review</span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
+          <a href="../pricing/">Pricing</a>
           <a href="../privacy/">Privacy</a>
           <a aria-current="page" href="./">Support</a>
           <a class="nav-cta" href="../beta/">Chrome Web Store beta</a>
@@ -62,6 +63,74 @@
           store review or email.
         </p>
       </aside>
+
+      <section id="license-recovery" aria-labelledby="license-recovery-title">
+        <h2 id="license-recovery-title">License recovery, new device and refunds</h2>
+        <p>
+          These steps apply to a billing-enabled build after a real paid order.
+          The current Public Beta is free and needs no license.
+        </p>
+        <form class="recovery-form" data-license-recovery-form novalidate>
+          <p class="checkout-status is-pending" data-license-recovery-status>
+            Online license recovery is not configured yet. Email
+            ZhuShiLongWork@outlook.com with the order number from your receipt
+            and the purchase email; do not send reports or payment-card details.
+          </p>
+          <label>
+            <span>Order number from the payment receipt</span>
+            <input
+              name="orderId"
+              type="text"
+              maxlength="200"
+              autocomplete="off"
+              required
+            />
+          </label>
+          <label>
+            <span>Purchase email</span>
+            <input
+              name="email"
+              type="email"
+              maxlength="320"
+              autocomplete="email"
+              required
+            />
+          </label>
+          <button
+            class="button primary"
+            type="submit"
+            data-license-recovery-submit
+            disabled
+          >
+            Recover license
+          </button>
+          <label class="recovery-result" data-license-recovery-result-wrap hidden>
+            <span>Recovered license text — verify it in the extension</span>
+            <textarea
+              data-license-recovery-result
+              rows="5"
+              readonly
+              hidden
+            ></textarea>
+          </label>
+        </form>
+        <ol>
+          <li>Use the order number shown on the Merchant of Record (MoR，记录商户) receipt and the purchase email address.</li>
+          <li>
+            Submit the recovery form when the billing-enabled recovery endpoint
+            is announced, or email
+            <a href="mailto:ZhuShiLongWork@outlook.com">ZhuShiLongWork@outlook.com</a>
+            with subject “License recovery”.
+          </li>
+          <li>Paste the returned compact license into the extension’s License and plan card, or select the license text as a .txt file, then click Verify and import license.</li>
+          <li>On a replacement device controlled by the same seller business entity, import the same license; no hardware fingerprint or extra fee is required.</li>
+          <li>For a refund within 7 days, use subject “Refund request” and follow the <a href="../refund/">Refund Policy</a>.</li>
+        </ol>
+        <p>
+          Never email a report, API key, cookie, Amazon password, card number or buyer data.
+          The public recovery response does not reveal whether a random order exists.
+        </p>
+      </section>
 
       <section aria-labelledby="support-faq-title">
         <h2 id="support-faq-title">Frequently asked questions</h2>
@@ -233,6 +302,26 @@
             storage.
           </p>
         </details>
+
+        <details>
+          <summary>Does the license upload my report or change data collection consent?</summary>
+          <p>
+            No. License verification is offline and uses only the license text.
+            In session-only mode the license can be verified for the current
+            page session but is not written to extension storage. Reports,
+            model API keys and card data are never part of a license.
+          </p>
+        </details>
+
+        <details>
+          <summary>What happens after a refund?</summary>
+          <p>
+            The third-party Merchant of Record returns the payment by the
+            original method. The license service stops reissuing or recovering
+            the refunded order. An offline license already copied to a device
+            cannot be deactivated remotely in real time.
+          </p>
+        </details>
       </section>
 
       <section lang="zh-CN">
@@ -273,6 +362,12 @@
           如不想让我们收集或保存数据，请在扩展确认卡中勾选“我不同意收集数据，仅本次会话使用”。
           你仍可在当前会话使用，但扩展不会向开发者发送数据，也不会写入同意版本、语言、规则或摘要。
         </p>
+        <p>
+          收费构建的许可证找回、换机和退款：使用支付收据上的订单号和购买邮箱，
+          通过本页的 “License recovery” 入口或支持邮箱联系；同一卖家业务主体更换设备时重新导入同一许可证即可。
+          7 日内可申请退款；退款后停止找回与重新签发，但离线许可证无法即时远程失活。
+          请勿发送报表、API Key、Cookie、银行卡号、Amazon 密码或买家资料。
+        </p>
         <a class="button primary" href="../beta/">查看 Chrome Web Store Beta</a>
       </section>
     </main>
@@ -290,5 +385,7 @@
         </nav>
       </div>
     </footer>
+    <script src="../assets/billing-config.js"></script>
+    <script src="../assets/license-recovery.js"></script>
   </body>
 </html>

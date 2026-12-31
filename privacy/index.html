@@ -31,6 +31,7 @@
         </a>
         <nav class="site-nav" aria-label="Main navigation">
           <a aria-current="page" href="./">Privacy</a>
+          <a href="../pricing/">Pricing</a>
           <a href="../support/">Support</a>
           <a class="nav-cta" href="../beta/">Chrome Web Store beta</a>
         </nav>
@@ -45,7 +46,7 @@
           Seller Report Review is an independent browser extension for locally
           reviewing reports that a user chooses to export from Seller Central.
         </p>
-        <p class="policy-date">Last updated: 2026-12-23</p>
+        <p class="policy-date">Last updated: 2026-12-31</p>
       </header>
 
       <aside class="notice">
@@ -61,6 +62,12 @@
           contain order or personal information chosen by the user, so process
           only reports you are authorized to use. This website has no
           analytics, advertising or tracking scripts.
+        </p>
+        <p>
+          In a billing-enabled build, the license you import is stored locally
+          so Pro can be verified offline. Checkout, taxes and card data are
+          handled by a third-party Merchant of Record; the extension never
+          handles card details and never sends report data for licensing.
         </p>
       </aside>
 
@@ -145,7 +152,8 @@
           <li>the last-run time and non-sensitive result counters;</li>
           <li>the non-secret model settings the user explicitly saves (provider preset, endpoint base URL, model name, whether to remember the API key);</li>
           <li>the product memory the user explicitly saves from the strategy output window (one entry per SKU: the five fixed strategy fields, an optional short note and timestamps), limited to 200 entries; and</li>
-          <li>the user's API key only if the user ticks “Remember API key on this device”; otherwise the key stays in <code>chrome.storage.session</code> and is cleared when the browser session ends.</li>
+          <li>the user's API key only if the user ticks “Remember API key on this device”; otherwise the key stays in <code>chrome.storage.session</code> and is cleared when the browser session ends; and</li>
+          <li>in a billing-enabled build, the compact offline license text the user explicitly imports; it contains a license ID, plan, version range, optional expiry and irreversible customer/order references, but no report, API key or card data.</li>
         </ul>
         <p>
           The extension does not store original report rows, report file names,
@@ -166,7 +174,35 @@
       </section>
 
       <section>
-        <h2>5. Network activity and third parties</h2>
+        <h2>5. Paid licenses, checkout and recovery</h2>
+        <p>
+          The public pricing page does not collect payment details. When a
+          real billing-enabled build is opened, the checkout button goes to a
+          third-party Merchant of Record (MoR，记录商户), which handles the
+          payment card, applicable sales tax, VAT (增值税) or GST (商品及服务税),
+          the receipt, chargebacks and original-method refunds under its own
+          privacy policy.
+        </p>
+        <p>
+          After a verified payment webhook, the license service processes the
+          provider order identifier, purchase email and plan. It stores only
+          irreversible order and email hashes, the issued license, plan,
+          status and timestamps; it does not store the complete email,
+          original order number, card data or report content. If transactional
+          email is configured, the purchase email and license are sent to the
+          email provider for that one delivery. If it is not configured, the
+          buyer can use the support recovery page with the receipt order number
+          and purchase email.
+        </p>
+        <p>
+          The extension never contains card fields, payment scripts or
+          analytics. License verification happens locally with a built-in
+          public key and needs no network request. Importing a license is not
+          consent to upload a report, and a report is never included in a
+          license recovery request or support email.
+        </p>
+
+        <h2>6. Network activity and third parties</h2>
         <p>
           The extension does not contain advertising, analytics, tracking
           pixels, remote code or third-party scripts, and it never goes online
@@ -206,7 +242,7 @@
       </section>
 
       <section>
-        <h2>6. Public website hosting</h2>
+        <h2>7. Public website hosting</h2>
         <p>
           This informational website is hosted by GitHub Pages. GitHub may
           process standard web-request information such as IP address, browser
@@ -219,7 +255,7 @@
       </section>
 
       <section>
-        <h2>7. Chrome Web Store beta and public reviews</h2>
+        <h2>8. Chrome Web Store beta and public reviews</h2>
         <p>
           The public beta is distributed through the Chrome Web Store after
           Google completes its review. GitHub is used for source and version
@@ -242,7 +278,7 @@
       </section>
 
       <section>
-        <h2>8. Sharing, sale and advertising</h2>
+        <h2>9. Sharing, sale and advertising</h2>
         <p>
           The developer does not sell, rent, transfer or use report data for
           advertising, profiling, credit decisions or unrelated purposes. The
@@ -252,7 +288,7 @@
       </section>
 
       <section>
-        <h2>9. Security</h2>
+        <h2>10. Security</h2>
         <p>
           The extension requests only <code>storage</code> and
           <code>sidePanel</code> static permissions, plus optional host
@@ -274,7 +310,7 @@
       </section>
 
       <section>
-        <h2>10. Limited Use disclosure</h2>
+        <h2>11. Limited Use disclosure</h2>
         <p>
           The use of information received from Google APIs will adhere to the
           Chrome Web Store User Data Policy, including the Limited Use
@@ -292,7 +328,7 @@
       </section>
 
       <section>
-        <h2>11. Children</h2>
+        <h2>12. Children</h2>
         <p>
           The extension and website are intended for business users reviewing
           marketplace reports and are not directed to children.
@@ -300,7 +336,7 @@
       </section>
 
       <section>
-        <h2>12. Changes</h2>
+        <h2>13. Changes</h2>
         <p>
           Material changes will be published on this page before the new use
           takes effect. The “Last updated” date will be revised when the policy
@@ -329,6 +365,12 @@
         <p>
           “生成策略”只有在用户填写模型接口并点击按钮后才会发起请求；请求只包含规范化商品数值、规则命中和相关产品记忆。可选的 SP-API 操作只有在用户配置自托管后端、完成 OAuth，并在点击预演按钮后自行勾选商品，才会把选中 SKU、动作码、当前值和目标值送入
           VALIDATION_PREVIEW；核对后再明确确认，后端才调用 Amazon 官方接口。扩展不申请 Amazon 域名权限、不读取 Cookie、不模拟网页点击，FBA 库存和缺少目标值的动作会被阻断。
+        </p>
+        <p>
+          收费构建导入的紧凑许可证只保存在扩展本地，用于离线验证套餐；其中不含报表、模型 API Key 或支付卡资料。
+          第三方 Merchant of Record（记录商户）负责结账、税费、发票和原路退款。支付成功后许可证服务只保存不可逆订单号与邮箱哈希、
+          套餐、许可证文本和退款状态；配置邮件服务时会为单次交付使用购买邮箱与许可证，不保存原始订单号或完整邮箱。
+          许可证找回失败不会通过响应泄露某个订单是否存在。
         </p>
         <p>
           在处理文件前，扩展会要求用户选择“我理解并同意”或“我不同意收集数据，仅本次会话使用”。

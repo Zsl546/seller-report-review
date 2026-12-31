@@ -1,0 +1,239 @@
+<!doctype html>
+<!--
+  文件：Seller Report Review 公开定价与收费边界页。
+  语言与运行环境：HTML5，由 GitHub Pages 静态托管；结账配置由本地 billing-config.js 读取。
+  命名格式：目录入口使用 index.html；购买按钮使用 data-checkout="early|standard"。
+  功能目的：准确说明 Free（免费版）、Founder Pro（创始专业版）和未来订阅方向的价格、
+  功能边界、税费、退款、许可交付与当前公开 Beta 仍免费的状态。
+  实现逻辑：静态展示价格卡 → 本地脚本只接受已配置的 https 第三方结账 URL →
+  未配置时按钮不可点击并明确提示；不嵌入第三方脚本、分析、Cookie 或支付表单。
+  设计取舍：银行卡、税费和原路退款由 Merchant of Record（MoR，记录商户）处理，
+  站点本身不收集支付信息；当前没有真实商户链接时不伪造可付款按钮。
+  数据与安全边界：页面不读取报表、账号、Cookie 或付款资料；脚本只含公开配置，不含密钥。
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Pricing and licensing boundaries for Seller Report Review: free public beta, Founder Pro early and standard pricing, refunds, tax handling and license delivery."
+    />
+    <title>Pricing — Seller Report Review</title>
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="../">
+          <img src="../assets/icon.svg" alt="" width="36" height="36" />
+          <span>Seller Report Review</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a aria-current="page" href="./">Pricing</a>
+          <a href="../privacy/">Privacy</a>
+          <a href="../support/">Support</a>
+          <a class="nav-cta" href="../beta/">Public Beta</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="policy shell">
+      <header class="page-heading">
+        <p class="eyebrow">PRICING AND LICENSING</p>
+        <h1>Simple pricing, explicit limits.</h1>
+        <p class="lead">
+          The published Chrome Web Store Public Beta remains completely free.
+          The prices below describe the planned billing-enabled build and are
+          not charged by this static page.
+        </p>
+        <p class="policy-date">Last updated: 2026-12-31</p>
+      </header>
+
+      <aside class="notice">
+        <strong>Current status</strong>
+        <p>
+          The current Public Beta has no payment, license requirement or
+          Free/Pro lock. A billing-enabled build will apply the limits below
+          only after a real Merchant of Record checkout and license delivery
+          are announced.
+        </p>
+      </aside>
+
+      <div class="checkout-status is-pending" data-checkout-status>
+        Live checkout is not configured in this static copy yet. No payment
+        can be taken here. The public Beta remains free.
+      </div>
+
+      <section aria-labelledby="plans-title">
+        <h2 id="plans-title">First paid release: one-time Founder Pro</h2>
+        <div class="plan-grid">
+          <article class="plan-card">
+            <p class="plan-kicker">Free</p>
+            <p class="plan-price">$0</p>
+            <p>For evaluating one report at a time.</p>
+            <ul class="plan-list">
+              <li>1 CSV/XLSX table per session</li>
+              <li>Up to 100 SKUs in quick review</li>
+              <li>Deterministic price, inventory, margin, fee and listing checks</li>
+              <li>Review CSV export</li>
+              <li>Fee Change Audit preview limited to 25 findings</li>
+              <li>No audit ZIP, model strategy, product memory, action checklists or SP-API</li>
+            </ul>
+            <a class="button secondary" href="https://chromewebstore.google.com/detail/ckiamkacaknkoaeenndbcadgcfomnmdj" target="_blank" rel="noopener noreferrer">Install free Public Beta</a>
+          </article>
+
+          <article class="plan-card is-featured">
+            <p class="plan-kicker">Founder Pro · first 20 licenses</p>
+            <p class="plan-price">$19 <small>one-time</small></p>
+            <p>Early-price license for the first 20 issued Founder Pro orders.</p>
+            <ul class="plan-list">
+              <li>Up to 6 tables and tick any one or several tables</li>
+              <li>No SKU cap in quick review</li>
+              <li>Full Fee Change Audit Pack and one local ZIP export</li>
+              <li>Your own model API key and fixed-field strategy output</li>
+              <li>Local product memory and one-click action checklists</li>
+              <li>Optional self-hosted SP-API preview and explicit confirmation flow</li>
+              <li>One Amazon seller business entity; 1.x updates included</li>
+            </ul>
+            <button type="button" class="button primary is-disabled" data-checkout="early" aria-disabled="true">Continue to $19 checkout</button>
+          </article>
+
+          <article class="plan-card">
+            <p class="plan-kicker">Founder Pro · standard</p>
+            <p class="plan-price">$29 <small>one-time</small></p>
+            <p>Applies from the 21st issued Founder Pro license.</p>
+            <ul class="plan-list">
+              <li>Same Founder Pro feature set as the early license</li>
+              <li>One Amazon seller business entity</li>
+              <li>1.x updates included</li>
+              <li>User-paid model and SP-API provider costs are not included</li>
+              <li>No cloud sync, team roles or scheduled monitoring are sold in this release</li>
+            </ul>
+            <button type="button" class="button primary is-disabled" data-checkout="standard" aria-disabled="true">Continue to $29 checkout</button>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Future options, not sold yet</h2>
+        <p>
+          These options are published for roadmap transparency only. They are
+          not available for purchase until the required service is delivered,
+          tested and announced.
+        </p>
+        <div class="plan-grid">
+          <article class="plan-card">
+            <p class="plan-kicker">Validation option</p>
+            <p class="plan-price">$9 <small>/ month</small></p>
+            <p>Pro Monthly, only if it is tested separately after one-time purchase validation.</p>
+          </article>
+          <article class="plan-card">
+            <p class="plan-kicker">Short project option</p>
+            <p class="plan-price">$4 <small>one-time</small></p>
+            <p>7-Day Pro Pass with a fixed expiry and no automatic renewal.</p>
+          </article>
+          <article class="plan-card">
+            <p class="plan-kicker">Future cloud service</p>
+            <p class="plan-price">$19 <small>/ month</small></p>
+            <p>Pro Cloud at $149/year after cloud sync, history and scheduled monitoring exist.</p>
+          </article>
+          <article class="plan-card">
+            <p class="plan-kicker">Future team service</p>
+            <p class="plan-price">$99 <small>/ month</small></p>
+            <p>Agency at $790/year after multi-client isolation, team roles and tenant controls exist.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Taxes, checkout and license delivery</h2>
+        <p>
+          Checkout is designed to run on a third-party Merchant of Record
+          (MoR，记录商户) hosted page. The MoR calculates and collects
+          applicable sales tax, VAT (增值税) or GST (商品及服务税) according
+          to the billing location, shows the final total before payment,
+          issues the receipt and handles chargebacks.
+        </p>
+        <p>
+          After a verified payment webhook, the license service issues an
+          offline ECDSA P-256 license. If transactional email is configured,
+          the license is sent to the purchase email. Otherwise, the buyer uses
+          the order number on the provider receipt and the purchase email on
+          the secure recovery page. The service stores only irreversible
+          order and email hashes, not complete emails or card data.
+        </p>
+        <p>
+          One license covers one Amazon seller business entity. Re-importing
+          the same license on another device controlled by that business is
+          allowed without a hardware fingerprint or extra fee. Reselling,
+          sharing with unrelated businesses or using one license to operate
+          multiple client accounts is not allowed.
+        </p>
+      </section>
+
+      <section>
+        <h2>Refunds and third-party costs</h2>
+        <p>
+          Paid licenses have a 7-day refund window. Refunds are returned by
+          the original payment method through the MoR. After a refund is
+          recorded, the license service stops reissuing or recovering that
+          license. A locally copied offline license cannot be deactivated
+          remotely in real time; this limitation is disclosed in the
+          <a href="../refund/">Refund Policy</a>.
+        </p>
+        <p>
+          The license price does not include your own model provider charges,
+          SP-API hosting, Amazon fees, taxes on your own business or other
+          third-party services. There is no hidden cloud upload and the
+          extension never takes payment on Amazon pages.
+        </p>
+      </section>
+
+      <section lang="zh-CN">
+        <h2>中文定价摘要</h2>
+        <p>
+          当前 Chrome Web Store 公开 Beta 仍全部免费；本页用于公开即将上线的收费构建边界。
+          Free（免费版）为 $0：每次 1 份表格、最多 100 个 SKU、基础 CSV、最多 25 条审计预览。
+        </p>
+        <p>
+          Founder Pro（创始专业版）为一次性买断：前 20 份 $19，第 21 份起 $29；
+          包含最多 6 份表格、完整费用变更审计与 ZIP、自有模型 API、产品记忆、动作清单和可选自托管 SP-API。
+          一个许可证授权一个 Amazon 卖家业务主体，包含 1.x 更新，不含用户自购模型或第三方 API 费用。
+        </p>
+        <p>
+          第三方 Merchant of Record（记录商户）负责结账页、银行卡、适用税费、发票和原路退款。
+          7 日内可申请退款；退款后服务端停止找回与重新签发，但已离线保存的许可证无法即时远程失活。
+          真实结账 URL 未配置前，本页不会收集任何付款。
+        </p>
+        <p>
+          <a href="../terms/">服务条款</a> ·
+          <a href="../refund/">退款政策</a> ·
+          <a href="../privacy/">隐私政策</a> ·
+          <a href="../support/#license-recovery">许可证找回与换机</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <strong>Seller Report Review</strong>
+          <p>Unofficial tool. Not affiliated with or endorsed by Amazon.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="../">Home</a>
+          <a href="../terms/">Terms</a>
+          <a href="../refund/">Refund</a>
+          <a href="../privacy/">Privacy</a>
+          <a href="../support/">Support</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="../assets/billing-config.js"></script>
+  </body>
+</html>

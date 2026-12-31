@@ -1,0 +1,164 @@
+<!doctype html>
+<!--
+  文件：Seller Report Review 退款政策。
+  语言与运行环境：HTML5，由 GitHub Pages 静态托管。
+  命名格式：目录入口使用 index.html；退款步骤使用有序列表，边界使用无序列表。
+  功能目的：公开 7 日退款窗口、申请方式、原路退回、退款后的许可状态以及离线许可证限制。
+  实现逻辑：静态说明 + 支持邮箱入口；不嵌入表单、支付脚本或追踪组件。
+  设计取舍：用户只需订单号和购买邮箱，不要求上传未脱敏报表或支付卡资料，减少敏感数据接触。
+  数据与安全边界：页面不保存退款申请；邮件只用于人工处理与支付平台核对。
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="7-day refund policy for Seller Report Review paid licenses, including request steps, original-method refunds and offline license limitations."
+    />
+    <title>Refund Policy — Seller Report Review</title>
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="../">
+          <img src="../assets/icon.svg" alt="" width="36" height="36" />
+          <span>Seller Report Review</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../pricing/">Pricing</a>
+          <a href="../terms/">Terms</a>
+          <a aria-current="page" href="./">Refund</a>
+          <a href="../privacy/">Privacy</a>
+          <a href="../support/">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="policy shell">
+      <header class="page-heading">
+        <p class="eyebrow">PAYMENT POLICY</p>
+        <h1>7-day refund policy</h1>
+        <p class="lead">
+          A paid Founder Pro or Pro license can be refunded within 7 calendar
+          days after the original payment. Refunds are processed by the
+          third-party Merchant of Record (MoR，记录商户) through the original
+          payment method.
+        </p>
+        <p class="policy-date">Last updated: 2026-12-31</p>
+      </header>
+
+      <aside class="notice">
+        <strong>The current public Beta is free</strong>
+        <p>
+          No refund is needed for the current free Public Beta because no
+          payment is collected from it. This policy applies to a
+          billing-enabled build with a real checkout receipt.
+        </p>
+      </aside>
+
+      <section>
+        <h2>1. Who can request a refund</h2>
+        <p>The purchaser or the business entity that made the payment can request a refund within 7 calendar days of the successful payment. You do not need to explain why.</p>
+      </section>
+
+      <section>
+        <h2>2. How to request</h2>
+        <ol>
+          <li>Email <a href="mailto:ZhuShiLongWork@outlook.com">ZhuShiLongWork@outlook.com</a> with the subject “Refund request”.</li>
+          <li>Include the order number from the payment provider receipt and the purchase email address.</li>
+          <li>Do not send an original report, API key, cookie, card number, Amazon password or buyer data.</li>
+        </ol>
+        <p>
+          In the billing-enabled build, the same request may also be submitted
+          through the MoR customer portal when that link is included in the
+          receipt. The request date is the date the message or portal request
+          is received, not the date it is completed.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Refund method and timing</h2>
+        <p>
+          The MoR refunds to the original payment method. Bank or card posting
+          time depends on the payment provider and your bank; the MoR receipt
+          or refund confirmation is the authoritative status. Card networks,
+          currency conversion or bank fees outside the merchant’s control may
+          take additional time.
+        </p>
+        <h3>Duplicate or unauthorized payments</h3>
+        <p>
+          Contact support as soon as possible. We will ask the MoR to review
+          duplicate, reversed or unauthorized payments under the provider’s
+          rules and applicable law.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. What happens to the license after refund</h2>
+        <ul>
+          <li>The license service records the order as refunded and stops reissuing or recovering that license.</li>
+          <li>Future paid or license-backed builds should no longer activate the refunded license.</li>
+          <li>An offline license already copied to a device cannot be remotely deactivated immediately; an offline verifier has no live revocation connection.</li>
+          <li>Refund does not remove your local reports or your own saved files.</li>
+          <li>Nothing in this policy limits non-waivable consumer rights or valid chargeback rights.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Subscriptions and renewals</h2>
+        <p>
+          Founder Pro is currently planned as a one-time purchase and has no
+          automatic renewal. Pro Monthly, Pro Cloud and Agency options are not
+          sold until the corresponding service exists and a separate renewal
+          and cancellation policy is published. A 7-Day Pro Pass is a one-time
+          purchase with a fixed expiry and no automatic renewal.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Contact</h2>
+        <p>
+          Refund support:
+          <a href="mailto:ZhuShiLongWork@outlook.com">ZhuShiLongWork@outlook.com</a>.
+          Remove reports, personal buyer information, cookies, passwords and
+          payment card numbers before sending email.
+        </p>
+      </section>
+
+      <section lang="zh-CN">
+        <h2>中文退款说明</h2>
+        <p>
+          付费许可证自成功付款起 7 个自然日内可申请退款，无需说明理由。请发送邮件至
+          <a href="mailto:ZhuShiLongWork@outlook.com">ZhuShiLongWork@outlook.com</a>，
+          主题写“退款申请”，提供支付收据上的订单号和购买邮箱；不要发送原始报表、API Key、Cookie、银行卡号或买家信息。
+        </p>
+        <p>
+          退款由第三方 Merchant of Record（记录商户）原路退回，到账时间取决于支付平台与发卡行。
+          退款登记后，许可证服务停止找回和重新签发；但已离线保存的许可证无法实时远程失活。
+          当前公开 Beta 全部免费，不存在收费退款。
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <strong>Seller Report Review</strong>
+          <p>Feedback: ZhuShiLongWork@outlook.com. Never send unredacted report data.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="../">Home</a>
+          <a href="../pricing/">Pricing</a>
+          <a href="../terms/">Terms</a>
+          <a href="../privacy/">Privacy</a>
+          <a href="../support/">Support</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

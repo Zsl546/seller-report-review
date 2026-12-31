@@ -226,6 +226,15 @@ code {
   background: var(--surface);
 }
 
+/* 未配置真实 MoR 结账 URL 时，按钮保留在页面但不允许误点击。 */
+.button.is-disabled,
+.button[aria-disabled="true"] {
+  cursor: not-allowed;
+  filter: saturate(0.45);
+  opacity: 0.58;
+  pointer-events: none;
+}
+
 .hero-visual {
   margin: 0;
   padding: 0.65rem;
@@ -298,6 +307,120 @@ h3 {
 
 .card .text-link {
   font-size: 0.92rem;
+}
+
+/* 定价卡沿用站点墨绿色体系，价格使用高对比数字，限制与退款说明保持正文可读。 */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgb(18 61 51 / 88%);
+}
+
+.plan-card.is-featured {
+  border-color: rgb(114 220 192 / 48%);
+  box-shadow: var(--shadow);
+}
+
+.plan-price {
+  margin: 0.15rem 0;
+  color: var(--ink);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 820;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.plan-price small {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.plan-kicker {
+  margin: 0;
+  color: var(--amber);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.plan-list {
+  margin: 0.35rem 0 1rem;
+  padding-left: 1.15rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.plan-list li + li {
+  margin-top: 0.35rem;
+}
+
+.checkout-status {
+  margin: 1rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgb(114 220 192 / 30%);
+  border-radius: 14px;
+  color: var(--ink);
+  background: var(--teal-soft);
+}
+
+.checkout-status.is-pending {
+  border-color: rgb(242 189 102 / 42%);
+  background: var(--amber-soft);
+  color: #ffe8b9;
+}
+
+/* 许可证找回表单只接收订单号和购买邮箱；窄屏单列，许可证结果保持在页面内存。 */
+.recovery-form {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1.2rem 0;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgb(18 61 51 / 72%);
+}
+
+.recovery-form label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.recovery-form input,
+.recovery-form textarea {
+  width: 100%;
+  padding: 0.72rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  color: var(--ink);
+  background: rgb(4 24 19 / 55%);
+  font: inherit;
+}
+
+.recovery-form textarea {
+  min-height: 7rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.78rem;
+  resize: vertical;
+}
+
+.recovery-form .checkout-status {
+  margin: 0;
 }
 
 .split-section {
@@ -504,6 +627,10 @@ details p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .plan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .beta-panel,
   .footer-grid {
     align-items: flex-start;
@@ -542,6 +669,7 @@ details p {
   }
 
   .card-grid,
+  .plan-grid,
   .eligibility {
     grid-template-columns: 1fr;
   }
