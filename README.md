@@ -32,7 +32,7 @@
 
 ## 收费页面与许可证入口
 
-- `pricing/index.html`：Free、主卖 Pro Monthly 早鸟 `$29/月` 与标准 `$49/月`、取消/续费/退款边界及未来方案；
+- `pricing/index.html`：Free 每自然月 3 次、主卖 Pro Monthly 早鸟 `$19/月`、普通 `$29/月`、高级 `$49/月`、取消/续费/退款边界及未来方案；
 - `terms/index.html`：一个卖家业务主体授权、税费、交付、退款和第三方 API 责任；
 - `refund/index.html`：7 日退款、原路退回和离线许可证无法实时远程失活的说明；
 - `support/index.html#license-recovery`：订单号 + 购买邮箱找回表单与换机/退款流程；

@@ -3,7 +3,7 @@
   文件：Seller Report Review 公开定价与收费边界页。
   语言与运行环境：HTML5，由 GitHub Pages 静态托管；结账配置由本地 billing-config.js 读取。
   命名格式：目录入口使用 index.html；购买按钮使用 data-checkout="monthly-early|monthly-standard"。
-  功能目的：准确说明 Free（免费版）与主卖 Pro Monthly（专业版月付）$29/$49 的价格、
+  功能目的：准确说明 Free（免费版，每月 3 次）与 Pro Monthly 早鸟 $19、普通 $29、高级 $49 的价格、
   功能边界、税费、退款、许可交付与当前公开 Beta 仍免费的状态。
   实现逻辑：静态展示价格卡 → 本地脚本只接受已配置的 https 第三方结账 URL →
   未配置时按钮不可点击并明确提示；不嵌入第三方脚本、分析、Cookie 或支付表单。
@@ -18,7 +18,7 @@
     <meta name="color-scheme" content="dark" />
     <meta
       name="description"
-      content="Pricing and licensing boundaries for Seller Report Review: free public beta, Pro Monthly at $29 for the first 20 subscriptions and $49 afterward, refunds, tax handling and license delivery."
+      content="Pricing and licensing boundaries for Seller Report Review: Free with three checks per month, Pro Monthly Early $19, Standard $29 and Advanced $49, refunds, tax handling and license delivery."
     />
     <title>Pricing — Seller Report Review</title>
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
@@ -71,17 +71,20 @@
       <section aria-labelledby="plans-title">
         <h2 id="plans-title">Main plan: Pro Monthly</h2>
         <p>
-          Pro Monthly is the main paid plan. The first 20 issued monthly
-          subscriptions are $29 per month; subsequent subscriptions are $49
-          per month. Every subscription renews monthly until canceled.
+          Free includes three completed checks per local calendar month.
+          Pro Monthly is the main paid plan: Early Bird is $19 per month for
+          the first 20 issued subscriptions, Standard is $29 per month
+          afterward, and Advanced is $49 per month. Paid plans renew monthly
+          until canceled.
         </p>
-        <div class="plan-grid">
+        <div class="plan-grid is-four">
           <article class="plan-card">
             <p class="plan-kicker">Free</p>
             <p class="plan-price">$0</p>
             <p>For evaluating one report at a time.</p>
             <ul class="plan-list">
               <li>1 CSV/XLSX table per session</li>
+              <li>3 completed review or audit checks per local calendar month</li>
               <li>Up to 100 SKUs in quick review</li>
               <li>Deterministic price, inventory, margin, fee and listing checks</li>
               <li>Review CSV export</li>
@@ -93,7 +96,7 @@
 
           <article class="plan-card is-featured">
             <p class="plan-kicker">Pro Monthly · early price</p>
-            <p class="plan-price">$29 <small>/ month</small></p>
+            <p class="plan-price">$19 <small>/ month</small></p>
             <p>For the first 20 issued monthly subscriptions. Billed monthly in advance; cancel at any time.</p>
             <ul class="plan-list">
               <li>Up to 6 tables and tick any one or several tables</li>
@@ -105,12 +108,12 @@
               <li>One Amazon seller business entity; 1.x updates included</li>
               <li>Monthly renewal extends the signed license expiry; failed renewals do not erase local data</li>
             </ul>
-            <button type="button" class="button primary is-disabled" data-checkout="monthly-early" aria-disabled="true">Subscribe for $29/month</button>
+            <button type="button" class="button primary is-disabled" data-checkout="monthly-early" aria-disabled="true">Subscribe for $19/month</button>
           </article>
 
           <article class="plan-card">
             <p class="plan-kicker">Pro Monthly · standard</p>
-            <p class="plan-price">$49 <small>/ month</small></p>
+            <p class="plan-price">$29 <small>/ month</small></p>
             <p>Applies from the 21st issued monthly subscription. Same complete Pro features and renewal rules.</p>
             <ul class="plan-list">
               <li>Up to 6 tables and tick any one or several tables</li>
@@ -121,7 +124,22 @@
               <li>Monthly renewal extends the signed license expiry</li>
               <li>User-paid model and SP-API provider costs are not included</li>
             </ul>
-            <button type="button" class="button secondary is-disabled" data-checkout="monthly-standard" aria-disabled="true">Subscribe for $49/month</button>
+            <button type="button" class="button secondary is-disabled" data-checkout="monthly-standard" aria-disabled="true">Subscribe for $29/month</button>
+          </article>
+
+          <article class="plan-card">
+            <p class="plan-kicker">Pro Monthly · advanced</p>
+            <p class="plan-price">$49 <small>/ month</small></p>
+            <p>Available at any time for the same operator who needs broader entity coverage and priority support.</p>
+            <ul class="plan-list">
+              <li>All complete Pro Monthly capabilities</li>
+              <li>Up to 3 Amazon seller business entities controlled by the same licensed operator</li>
+              <li>Priority email support for licensing and product issues</li>
+              <li>Monthly renewal extends the signed license expiry</li>
+              <li>No multi-client agency resale, cross-client tenant isolation or team roles</li>
+              <li>User-paid model and SP-API provider costs are not included</li>
+            </ul>
+            <button type="button" class="button secondary is-disabled" data-checkout="monthly-advanced" aria-disabled="true">Subscribe for $49/month</button>
           </article>
         </div>
       </section>
@@ -200,17 +218,20 @@
         <h2>中文定价摘要</h2>
         <p>
           当前 Chrome Web Store 公开 Beta 仍全部免费；本页用于公开即将上线的收费构建边界。
-          Free（免费版）为 $0：每次 1 份表格、最多 100 个 SKU、基础 CSV、最多 25 条审计预览。
+          Free（免费版）为 $0：每个本地自然月可成功完成 3 次复核或费用审计；每次 1 份表格、
+          最多 100 个 SKU、基础 CSV、最多 25 条审计预览。快速复核与费用审计共用这 3 次额度，
+          新月份自动归零。
         </p>
         <p>
-          主卖方案为 Pro Monthly（专业版月付）：前 20 个已签发月付订阅 $29/月，之后标准价 $49/月；
+          主卖方案为 Pro Monthly（专业版月付）：前 20 个已签发订阅早鸟 $19/月，普通 $29/月，高级 $49/月；
           按月预先计费，可随时取消；
           取消后不再续费，已支付周期内仍可使用。月续费成功会延长签名许可证的到期日；
           续费失败不会删除本地数据。Pro Monthly 包含最多 6 份表格、完整费用变更审计与 ZIP、
           自有模型 API、产品记忆、动作清单和可选自托管 SP-API。
         </p>
         <p>
-          一个许可证授权一个 Amazon 卖家业务主体；月付不含用户自购模型或第三方 API 费用。
+          早鸟和普通月付授权 1 个 Amazon 卖家业务主体；高级月付授权同一经营者控制的至多 3 个业务主体，
+          并提供支持邮件优先处理，不包含代运营多客户、团队角色或租户隔离。月付不含用户自购模型或第三方 API 费用。
         </p>
         <p>
           第三方 Merchant of Record（记录商户）负责结账页、银行卡、适用税费、发票和原路退款。

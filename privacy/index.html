@@ -150,6 +150,7 @@
           <li>review thresholds and allowed listing statuses;</li>
           <li>Fee Change Audit thresholds and minimum-evidence preference; and</li>
           <li>the last-run time and non-sensitive result counters;</li>
+          <li>for the Free plan only, the current local calendar month and how many of the three monthly checks were completed (a month string and an integer from 0 to 3);</li>
           <li>the non-secret model settings the user explicitly saves (provider preset, endpoint base URL, model name, whether to remember the API key);</li>
           <li>the product memory the user explicitly saves from the strategy output window (one entry per SKU: the five fixed strategy fields, an optional short note and timestamps), limited to 200 entries; and</li>
           <li>the user's API key only if the user ticks “Remember API key on this device”; otherwise the key stays in <code>chrome.storage.session</code> and is cleared when the browser session ends; and</li>
@@ -357,7 +358,7 @@
         </p>
         <p>
           用户选择同意后，扩展本地仅保存已确认的数据处理披露版本、界面语言、复核规则、
-          费用变更审计阈值、最近运行时间、结果计数、用户主动保存的模型配置与产品记忆，
+          费用变更审计阈值、最近运行时间、结果计数、Free 当前本地月份与已完成的 0—3 次月度复核计数、用户主动保存的模型配置与产品记忆，
           以及连接自托管 SP-API 后端后仅本次浏览器会话有效的 connection token。
           API Key 默认只保存在浏览器会话存储，只有用户勾选“在本机记住”才会写入本地且未加密、可随时清除。
           扩展不保存
