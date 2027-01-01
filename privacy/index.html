@@ -187,7 +187,9 @@
           After a verified payment webhook, the license service processes the
           provider order identifier, purchase email and plan. It stores only
           irreversible order and email hashes, the issued license, plan,
-          status and timestamps; it does not store the complete email,
+          license ID, expiry, renewal status and timestamps. For Pro Monthly,
+          the provider subscription identifier is hashed and reused so each
+          successful renewal can extend the same authorization. It does not store the complete email,
           original order number, card data or report content. If transactional
           email is configured, the purchase email and license are sent to the
           email provider for that one delivery. If it is not configured, the
@@ -369,7 +371,8 @@
         <p>
           收费构建导入的紧凑许可证只保存在扩展本地，用于离线验证套餐；其中不含报表、模型 API Key 或支付卡资料。
           第三方 Merchant of Record（记录商户）负责结账、税费、发票和原路退款。支付成功后许可证服务只保存不可逆订单号与邮箱哈希、
-          套餐、许可证文本和退款状态；配置邮件服务时会为单次交付使用购买邮箱与许可证，不保存原始订单号或完整邮箱。
+          套餐、许可证编号、到期时间、许可证文本、续费状态和退款状态；Pro Monthly 使用哈希后的订阅标识关联每次成功续费，
+          配置邮件服务时会为单次交付使用购买邮箱与许可证，不保存原始订单号、订阅标识或完整邮箱。
           许可证找回失败不会通过响应泄露某个订单是否存在。
         </p>
         <p>
